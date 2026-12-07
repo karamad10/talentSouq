@@ -51,3 +51,26 @@ describe("proxy without a Supabase environment", () => {
     expect(res.headers.get("location")).toBeNull();
   });
 });
+
+describe("canonical host in production", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("moves www. and the vercel.app alias to the canonical origin, keeping path and query", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("APP_URL", "https://talentsouq.it.com");
+    for (const host of ["www.talentsouq.it.com", "talent-souq-ui.vercel.app"]) {
+      const res = await proxy(new NextRequest(`https://${host}/auth/login?next=%2Fseeker`));
+      expect(res.status).toBe(308);
+      expect(res.headers.get("location")).toBe("https://talentsouq.it.com/auth/login?next=%2Fseeker");
+    }
+  });
+
+  it("leaves the canonical host, previews and app-link files alone", async () => {
+    vi.stubEnv("APP_URL", "https://talentsouq.it.com");
+    vi.stubEnv("VERCEL_ENV", "production");
+    expect((await proxy(new NextRequest("https://talentsouq.it.com/jobs"))).status).not.toBe(308);
+    expect((await proxy(new NextRequest("https://www.talentsouq.it.com/.well-known/assetlinks.json"))).status).not.toBe(308);
+    vi.stubEnv("VERCEL_ENV", "preview");
+    expect((await proxy(new NextRequest("https://talent-souq-abc.vercel.app/jobs"))).status).not.toBe(308);
+  });
+});

@@ -15,6 +15,7 @@ const AR: Record<string, string> = {
   "Check your email for a password reset link.": "تحقق من بريدك الإلكتروني للحصول على رابط إعادة تعيين كلمة المرور.",
   "Use matching passwords with at least 8 characters.": "استخدم كلمتي مرور متطابقتين من 8 أحرف على الأقل.",
   "Your password was updated. Log in with the new password.": "تم تحديث كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.",
+  "That sign-in didn't finish. Please try again.": "لم يكتمل تسجيل الدخول. يرجى المحاولة مرة أخرى.",
   // Supabase Auth
   "Invalid login credentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
   "Email not confirmed": "يرجى تأكيد بريدك الإلكتروني قبل تسجيل الدخول.",
