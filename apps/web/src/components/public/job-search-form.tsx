@@ -21,7 +21,7 @@ export function JobSearchForm({
   // Below 700px the fields stack: side by side they collapse to icon-width stubs
   // long before the placeholder is readable.
   const field =
-    "flex h-12 w-full min-w-0 items-center gap-2.5 rounded-ts-md border border-ts-line bg-ts-paper px-4 transition-colors focus-within:border-ts-focus focus-within:bg-ts-surface min-[700px]:w-auto min-[700px]:flex-1 min-[700px]:border-transparent min-[700px]:bg-transparent min-[700px]:focus-within:border-transparent";
+    "flex h-12 w-full min-w-0 items-center gap-2.5 rounded-ts-md border border-ts-field bg-ts-surface px-4 transition-colors focus-within:border-ts-focus min-[700px]:w-auto min-[700px]:flex-1 min-[700px]:border-transparent min-[700px]:bg-transparent min-[700px]:focus-within:border-transparent";
   const input = "min-w-0 flex-1 border-0 bg-transparent text-[15px] text-ts-ink outline-none placeholder:text-ts-subtle";
 
   return (

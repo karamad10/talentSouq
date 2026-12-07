@@ -110,7 +110,7 @@ export function InlineEditText({
           onChange={(event) => setDraft(event.target.value)}
           rows={multiline ? 3 : undefined}
           className={cn(
-            "w-full rounded-ts-md border-[1.5px] border-ts-field bg-ts-surface-2 px-3 py-2 text-sm leading-relaxed text-ts-ink outline-none focus:border-ts-focus focus:bg-ts-surface focus:ring-3 focus:ring-ts-focus-ring",
+            "w-full rounded-ts-md border border-ts-field bg-ts-surface px-3 py-2 text-sm leading-relaxed text-ts-ink outline-none focus:border-ts-focus focus:bg-ts-surface focus:ring-3 focus:ring-ts-focus-ring",
             className
           )}
         />

@@ -212,7 +212,7 @@ function FacetRow({
   if (!facets.length) return null;
   return (
     <div className="flex min-w-0 items-center gap-2 min-[900px]:flex-wrap">
-      <span className="shrink-0 text-xs font-bold tracking-[0.08em] text-ts-muted uppercase">{label}</span>
+      <span className="shrink-0 text-[13px] font-medium text-ts-muted">{label}</span>
       <div className="-mx-1 flex min-w-0 flex-1 items-center gap-2 overflow-x-auto px-1 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[900px]:mx-0 min-[900px]:flex-none min-[900px]:flex-wrap min-[900px]:overflow-visible min-[900px]:px-0">
         {facets.map((facet) => (
           <Link
@@ -220,10 +220,11 @@ function FacetRow({
             href={href(facet.value)}
             aria-pressed={active === facet.value}
             className={cn(
-              "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-ts-chip border px-3.5 text-[13px] font-semibold whitespace-nowrap transition-colors",
+              // The app's chips: no outline, a soft fill, solid forest when chosen.
+              "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-ts-chip px-3.5 text-[13px] font-medium whitespace-nowrap transition-colors",
               active === facet.value
-                ? "border-ts-primary bg-ts-primary text-ts-on-primary"
-                : "border-ts-line bg-ts-surface text-ts-ink hover:border-ts-primary hover:text-ts-primary-deep"
+                ? "bg-ts-primary text-ts-on-primary"
+                : "bg-ts-slate-tint text-ts-ink hover:brightness-95"
             )}
           >
             {name(facet.value)}

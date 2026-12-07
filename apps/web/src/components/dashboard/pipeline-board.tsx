@@ -15,7 +15,7 @@ const STAGE_DOT = ["opacity-100", "opacity-80", "opacity-65", "opacity-50", "opa
 
 function BoardCard({ candidate }: { candidate: BoardCandidate }) {
   return (
-    <article className="flex flex-col gap-3 rounded-ts-md border border-ts-line-soft bg-ts-surface p-3.5 shadow-ts-card transition-colors hover:border-ts-primary">
+    <article className="flex flex-col gap-3 rounded-ts-md border border-transparent bg-ts-surface p-3.5 shadow-ts-card transition-colors hover:border-ts-primary">
       <div className="flex items-center gap-2.5">
         <PersonAvatar name={candidate.name} size="sm" />
         <div className="min-w-0">

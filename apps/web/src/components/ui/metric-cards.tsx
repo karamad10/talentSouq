@@ -25,13 +25,13 @@ function MetricCard({ item }: { item: MetricItem }) {
       <span className="flex items-start justify-between gap-3">
         <span className="min-w-0 text-[13px] leading-snug font-medium text-ts-muted">{item.label}</span>
         {Icon ? (
-          <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-ts-md bg-ts-surface-2 text-ts-muted">
+          <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center text-ts-ink">
             <Icon size={15} />
           </span>
         ) : null}
       </span>
       <span className="mt-auto block">
-        <strong className="block text-[28px] leading-none font-bold tracking-[-0.03em] text-ts-ink">{item.value}</strong>
+        <strong className="block font-display text-[30px] leading-none font-medium tracking-[-0.03em] text-ts-ink">{item.value}</strong>
         {item.detail ? (
           <small
             className={cn(
@@ -45,10 +45,10 @@ function MetricCard({ item }: { item: MetricItem }) {
       </span>
     </>
   );
-  const cardClass = "flex min-w-0 flex-col gap-5 rounded-ts-xl border border-ts-line-soft bg-ts-surface p-5 shadow-ts-card";
+  const cardClass = "flex min-w-0 flex-col gap-5 rounded-ts-xl border border-transparent bg-ts-surface p-5 shadow-ts-card";
   if (item.href) {
     return (
-      <Link href={item.href} className={cn(cardClass, "transition-colors hover:border-ts-primary hover:bg-ts-primary-tint/25")}>
+      <Link href={item.href} className={cn(cardClass, "transition-colors hover:shadow-ts-lift")}>
         {body}
       </Link>
     );

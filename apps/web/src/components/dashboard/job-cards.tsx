@@ -41,7 +41,7 @@ export function JobCard({ row }: { row: JobRow }) {
   const draft = row.status === "Draft";
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-ts-xl border border-ts-line-soft bg-ts-surface shadow-ts-card transition-colors hover:border-ts-line-soft">
+    <article className="flex h-full flex-col overflow-hidden rounded-ts-xl border border-transparent bg-ts-surface shadow-ts-card transition-colors hover:border-ts-line-soft">
       <div className="flex items-start gap-3.5 px-5 pt-5 pb-4">
         <span
           aria-hidden="true"

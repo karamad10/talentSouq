@@ -1,3 +1,4 @@
+import { formatJobTitle, formatLocation } from "@/lib/text-format";
 import { ArrowUpRight, MapPin, Zap } from "lucide-react";
 import Link from "next/link";
 import type { PublicJob } from "@/data/public-jobs";
@@ -26,7 +27,7 @@ export function companyName(job: Pick<PublicJob, "company">, locale: Locale): st
 
 /** The Arabic title when the visitor reads Arabic and the employer wrote one. */
 export function jobTitle(job: Pick<PublicJob, "title" | "titleAr">, locale: Locale): string {
-  return locale === "ar" && job.titleAr ? job.titleAr : job.title;
+  return locale === "ar" && job.titleAr ? job.titleAr : formatJobTitle(job.title);
 }
 
 const AVATAR_BOX = {
@@ -52,9 +53,9 @@ export function CompanyAvatar({ name, logoUrl, size = "md" }: { name: string; lo
 export function PublicJobCard({ job, locale = "en" }: { job: PublicJob; locale?: Locale }) {
   const arabic = locale === "ar";
   const name = companyName(job, locale);
-  const place = [job.location, workModeLabel(job.workMode, locale)].filter(Boolean).join(" · ");
+  const place = [job.location ? formatLocation(job.location) : null, workModeLabel(job.workMode, locale)].filter(Boolean).join(" · ");
   return (
-    <article className="group relative flex h-full min-w-0 flex-col gap-4 rounded-ts-xl border border-ts-line bg-ts-surface p-5 transition-colors hover:border-ts-primary hover:bg-ts-primary-tint/25 min-[560px]:p-6">
+    <article className="group relative flex h-full min-w-0 flex-col gap-4 rounded-ts-xl border border-transparent bg-ts-surface p-5 shadow-ts-card transition-shadow hover:shadow-ts-lift min-[560px]:p-6">
       <div className="flex items-start justify-between gap-3">
         <CompanyAvatar name={name} logoUrl={job.company.logoUrl} />
         <span className="text-[13px] text-ts-subtle">{postedLabel(job.createdAt, locale)}</span>

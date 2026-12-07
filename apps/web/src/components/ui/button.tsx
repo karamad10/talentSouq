@@ -4,12 +4,13 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 export const buttonVariants = cva(
-  "relative inline-flex items-center justify-center gap-2 rounded-ts-md font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ts-focus disabled:pointer-events-none disabled:opacity-60",
+  "relative inline-flex items-center justify-center gap-2 rounded-ts-md font-medium transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ts-focus disabled:pointer-events-none disabled:opacity-60",
   {
     variants: {
       tone: {
         primary: "bg-ts-primary text-ts-on-primary hover:bg-ts-primary-deep",
-        secondary: "border-[1.5px] border-ts-field bg-ts-surface text-ts-ink hover:bg-ts-surface-2",
+        // Refresh: an outline in the brand green on whatever it sits on.
+        secondary: "border border-ts-primary bg-transparent text-ts-primary hover:bg-ts-primary-tint",
         coral: "bg-ts-accent text-ts-on-accent hover:brightness-105",
         ghost: "border border-white/40 bg-white/10 text-white hover:bg-white/20",
         danger: "bg-danger text-white hover:brightness-95"

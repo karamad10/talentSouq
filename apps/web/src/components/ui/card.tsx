@@ -2,11 +2,12 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
+// Refresh: flat white cards lifted by the faintest shadow, no outline.
 export const cardVariants = cva("rounded-[var(--radius-md)] border", {
   variants: {
     tone: {
-      surface: "border-line bg-surface text-ink",
-      soft: "border-line bg-surface-soft text-ink",
+      surface: "border-transparent bg-surface text-ink shadow-ts-card",
+      soft: "border-transparent bg-surface-soft text-ink",
       strong: "border-transparent bg-surface-strong text-on-surface-strong"
     },
     padding: {
