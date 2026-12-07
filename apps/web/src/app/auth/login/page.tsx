@@ -3,7 +3,11 @@ import type { Route } from "next";
 import Link from "next/link";
 import { signInWithOAuth, signInWithPassword, signUpWithPassword } from "@/app/auth/actions";
 import { Logo } from "@/components/logo";
+import { redirect } from "next/navigation";
 import { authMessage } from "@/lib/auth-copy";
+import { dashboardHrefFor, getSessionUser } from "@/lib/auth/session";
+import { safeRelativePath } from "@/lib/auth/redirects";
+import { webWorkspaceOpen } from "@/lib/workspace-flag";
 import { getLocale } from "@/lib/locale";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { appleWebSignInEnabled } from "@/lib/auth/providers";
@@ -73,7 +77,15 @@ export default async function LoginPage({
 }: {
   searchParams: Promise<{ mode?: string; error?: string; message?: string; next?: string }>;
 }) {
-  const [params, locale] = await Promise.all([searchParams, getLocale()]);
+  const [params, locale, user] = await Promise.all([searchParams, getLocale(), getSessionUser()]);
+
+  // Already signed in: no button may land you on log-in or sign-up again (only
+  // Sign out ends a session). Go where the link meant to go, or home base.
+  if (user && !params.error) {
+    const fallback = dashboardHrefFor(user);
+    redirect((params.next && webWorkspaceOpen() ? safeRelativePath(params.next, fallback) : fallback) as Route);
+  }
+
   const copy = COPY[locale];
   const signup = params.mode === "signup";
   const authEnabled = Boolean(getSupabaseEnv());

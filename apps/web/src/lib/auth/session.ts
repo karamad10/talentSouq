@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { webWorkspaceOpen } from "@/lib/workspace-flag";
 
 export type SessionUser = {
   email: string;
@@ -16,4 +17,10 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   } catch {
     return null;
   }
+}
+
+/** Where a signed-in visitor goes: their workspace, or the app page while the web workspace is closed. */
+export function dashboardHrefFor(user: SessionUser | null) {
+  if (!webWorkspaceOpen()) return "/download" as const;
+  return user?.role === "employer" ? ("/employer" as const) : ("/seeker" as const);
 }

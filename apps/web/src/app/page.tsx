@@ -12,7 +12,7 @@ import { StoreBadges } from "@/components/public/store-badges";
 import { VerifiedBadge } from "@/components/public/verified-badge";
 import { listPublicCompanies } from "@/data/public-companies";
 import { listPublicJobs } from "@/data/public-jobs";
-import { getSessionUser } from "@/lib/auth/session";
+import { dashboardHrefFor, getSessionUser } from "@/lib/auth/session";
 import { dictionary } from "@/lib/i18n";
 import { categoryLabel, chipCategories, companiesCount, rolesCount, salaryLabel, showVolume } from "@/lib/labels";
 import { getPreferences } from "@/lib/locale";
@@ -36,6 +36,8 @@ export default async function HomePage() {
   ]);
   const copy = dictionary[locale];
   const arabic = locale === "ar";
+  // Signed in, "Get started" goes on to the workspace (or the app), never back to sign-up.
+  const startHref = user ? dashboardHrefFor(user) : "/auth/login?mode=signup";
 
   // Everything below is the live board (report RPT-2026-014 §6: the site showed
   // demo jobs and made-up totals). Each section hides itself when it is empty.
@@ -185,7 +187,7 @@ export default async function HomePage() {
                     : "Employers across the Gulf and Syria are joining now. Create your profile to be first in line."}
                 </p>
               </div>
-              <Link href="/auth/login?mode=signup" className={buttonPrimary}>
+              <Link href={startHref} className={buttonPrimary}>
                 {copy.sections.start} <ArrowRight size={17} aria-hidden="true" className="rtl:-scale-x-100" />
               </Link>
             </div>
@@ -245,7 +247,7 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
-            <Link href="/auth/login?mode=signup" className={`${buttonPrimary} mt-8 w-full min-[520px]:w-auto`}>
+            <Link href={startHref} className={`${buttonPrimary} mt-8 w-full min-[520px]:w-auto`}>
               {copy.sections.start} <ArrowRight size={17} aria-hidden="true" className="rtl:-scale-x-100" />
             </Link>
           </div>
@@ -341,7 +343,7 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
-            <Link href="/auth/login?mode=signup" className={`${buttonQuiet} mt-8 w-full min-[520px]:w-auto`}>
+            <Link href={startHref} className={`${buttonQuiet} mt-8 w-full min-[520px]:w-auto`}>
               {copy.sections.start} <ArrowRight size={17} aria-hidden="true" className="rtl:-scale-x-100" />
             </Link>
           </div>

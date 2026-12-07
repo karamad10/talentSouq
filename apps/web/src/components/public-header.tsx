@@ -3,7 +3,7 @@ import Link from "next/link";
 import { signOut } from "@/app/auth/actions";
 import type { Locale } from "@/lib/i18n";
 import { dictionary } from "@/lib/i18n";
-import type { SessionUser } from "@/lib/auth/session";
+import { dashboardHrefFor, type SessionUser } from "@/lib/auth/session";
 import { cn } from "@/lib/cn";
 import { Logo } from "./logo";
 import { Preferences } from "./preferences";
@@ -25,7 +25,7 @@ function initialsFromEmail(email: string) {
  */
 export function PublicHeader({ locale, theme = "light", overlay = false, user = null }: { locale: Locale; theme?: "light" | "dark"; overlay?: boolean; user?: SessionUser | null }) {
   const copy = dictionary[locale].nav;
-  const dashboardHref = !webWorkspaceOpen() ? "/download" : user?.role === "employer" ? "/employer" : "/seeker";
+  const dashboardHref = dashboardHrefFor(user);
   // "/#employers" is a full path, so from any route it lands on the home
   // page's employer section rather than the top of the page.
   const links = [
