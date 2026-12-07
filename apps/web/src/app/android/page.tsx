@@ -84,7 +84,7 @@ export default async function AndroidPage() {
 
       <section className="py-[clamp(2rem,5vw,3.5rem)]">
         <Container className="grid max-w-3xl gap-6">
-          <div className="rounded-ts-lg border border-ts-line bg-ts-surface p-6">
+          <div className="rounded-ts-lg bg-ts-surface p-6 shadow-ts-card">
             <h2 className="m-0 text-xl font-bold tracking-[-0.02em] text-ts-ink">
               {arabic ? "طريقة التثبيت" : "How to install"}
             </h2>
@@ -103,7 +103,7 @@ export default async function AndroidPage() {
             </ol>
           </div>
 
-          <div className="rounded-ts-lg border border-ts-line bg-ts-surface p-6">
+          <div className="rounded-ts-lg bg-ts-surface p-6 shadow-ts-card">
             <h2 className="m-0 text-xl font-bold tracking-[-0.02em] text-ts-ink">
               {arabic ? "التحديثات" : "Updates"}
             </h2>

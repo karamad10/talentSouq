@@ -74,7 +74,7 @@ export function SectionHeading({
             "inline-flex h-11 shrink-0 items-center gap-2 rounded-ts-md px-5 text-[14px] font-semibold whitespace-nowrap transition-colors",
             tone === "dark"
               ? "bg-ts-on-strong text-surface-strong hover:opacity-90"
-              : "border border-ts-line bg-ts-surface text-ts-ink hover:border-ts-primary hover:text-ts-primary-deep",
+              : "border-[1.5px] border-ts-primary bg-transparent text-ts-primary hover:bg-ts-primary-tint",
           )}
         >
           {action.label}{" "}
@@ -116,7 +116,7 @@ export function CtaBand({ locale }: { locale: Locale }) {
     <section className="border-t border-ts-line-soft bg-surface-strong py-[clamp(2.25rem,5vw,3.5rem)]">
       <Container className="flex flex-col gap-9 min-[900px]:flex-row min-[900px]:flex-wrap min-[900px]:items-end min-[900px]:justify-between">
         <div className="min-w-0 max-w-2xl">
-          <p className="m-0 text-[11px] font-semibold tracking-[0.18em] text-ts-on-strong/60 uppercase">
+          <p className="m-0 text-[13px] font-medium text-ts-on-strong/60">
             TalentSouq
           </p>
           <h2 className="m-0 mt-3 text-[clamp(1.6rem,3.4vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-balance text-ts-on-strong">
@@ -215,7 +215,7 @@ export function PublicFooter({ locale }: { locale: Locale }) {
         </div>
         {columns.map((column) => (
           <div key={column.title} className="flex flex-col gap-2">
-            <strong className="text-[11px] font-semibold tracking-[0.18em] text-ts-on-strong/60 uppercase">
+            <strong className="text-[13px] font-medium text-ts-on-strong/60">
               {column.title}
             </strong>
             {column.links.map((link) => (

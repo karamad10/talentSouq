@@ -70,7 +70,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
     <main className="bg-ts-paper">
       <PublicHeader locale={locale} theme={theme} user={user} />
 
-      <section className="border-b border-ts-line bg-ts-surface py-14 max-[680px]:py-10">
+      <section className="border-b border-ts-line-soft bg-ts-paper py-14 max-[680px]:py-10">
         <Container>
           <Eyebrow>{arabic ? "فرصتك القادمة" : "Your next opportunity"}</Eyebrow>
           <h1 className="m-0 mt-3 max-w-3xl text-[clamp(2.2rem,4.4vw,3.4rem)] leading-[1.05] font-bold tracking-[-0.035em] text-ts-ink">
@@ -123,7 +123,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
                     aria-current={sort === option.value ? "page" : undefined}
                     className={cn(
                       "inline-flex h-10 items-center rounded-ts-chip px-4 text-[13px] font-semibold transition-colors",
-                      sort === option.value ? "bg-ts-primary-tint text-ts-on-primary-tint" : "text-ts-muted hover:bg-ts-surface-2 hover:text-ts-ink"
+                      sort === option.value ? "bg-ts-primary text-ts-on-primary" : "bg-ts-slate-tint text-ts-ink hover:brightness-95"
                     )}
                   >
                     {option.label}
@@ -143,13 +143,13 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
               {pages > 1 ? (
                 <nav aria-label={arabic ? "الصفحات" : "Pages"} className="mt-10 flex items-center justify-center gap-3 text-sm font-bold">
                   {page > 1 ? (
-                    <Link href={hrefWith({ page: page - 1 > 1 ? String(page - 1) : "" })} className="inline-flex h-10 items-center gap-1.5 rounded-ts-chip border border-ts-line bg-ts-surface px-4 text-ts-ink hover:border-ts-primary">
+                    <Link href={hrefWith({ page: page - 1 > 1 ? String(page - 1) : "" })} className="inline-flex h-10 items-center gap-1.5 rounded-ts-md border-[1.5px] border-ts-primary bg-transparent text-ts-primary hover:bg-ts-primary-tint px-4">
                       <ArrowLeft size={15} aria-hidden="true" className="rtl:-scale-x-100" /> {arabic ? "السابق" : "Previous"}
                     </Link>
                   ) : null}
                   <span className="text-ts-muted">{arabic ? `الصفحة ${page} من ${pages}` : `Page ${page} of ${pages}`}</span>
                   {page < pages ? (
-                    <Link href={hrefWith({ page: String(page + 1) })} className="inline-flex h-10 items-center gap-1.5 rounded-ts-chip border border-ts-line bg-ts-surface px-4 text-ts-ink hover:border-ts-primary">
+                    <Link href={hrefWith({ page: String(page + 1) })} className="inline-flex h-10 items-center gap-1.5 rounded-ts-md border-[1.5px] border-ts-primary bg-transparent text-ts-primary hover:bg-ts-primary-tint px-4">
                       {arabic ? "التالي" : "Next"} <ArrowRight size={15} aria-hidden="true" className="rtl:-scale-x-100" />
                     </Link>
                   ) : null}
@@ -175,7 +175,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
               </p>
               <Link
                 href={hasFilters ? "/jobs" : "/auth/login?mode=signup"}
-                className="inline-flex h-11 items-center rounded-ts-md border border-ts-line bg-ts-surface px-5 text-sm font-semibold text-ts-ink transition-colors hover:border-ts-primary hover:text-ts-primary-deep"
+                className="inline-flex h-11 items-center rounded-ts-md border-[1.5px] border-ts-primary bg-transparent text-ts-primary hover:bg-ts-primary-tint px-5 text-sm font-medium transition-colors"
               >
                 {hasFilters ? (arabic ? "مسح عوامل التصفية" : "Clear filters") : arabic ? "أنشئ ملفك" : "Create your profile"}
               </Link>

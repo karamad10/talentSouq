@@ -10,7 +10,7 @@ import { getPreferences } from "@/lib/locale";
 // variable name so every existing `var(--font-inter)` reads it unchanged.
 const inter = Instrument_Sans({ subsets: ["latin"], variable: "--font-inter", display: "optional", fallback: ["Arial", "sans-serif"] });
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500"], variable: "--font-bricolage", display: "optional", fallback: ["Arial", "sans-serif"] });
-const arabic = IBM_Plex_Sans_Arabic({ weight: ["400", "500", "600", "700"], subsets: ["arabic"], variable: "--font-arabic", display: "optional", fallback: ["Arial", "sans-serif"] });
+const arabic = IBM_Plex_Sans_Arabic({ weight: ["400", "500"], subsets: ["arabic"], variable: "--font-arabic", display: "optional", fallback: ["Arial", "sans-serif"] });
 
 const DESCRIPTION = "Discover meaningful roles and build great teams across the Gulf and Syria.";
 

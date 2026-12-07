@@ -131,7 +131,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
                 <h2 className="m-0 text-2xl font-bold tracking-[-0.025em] text-ts-ink">{arabic ? "المهارات المطلوبة" : "Skills for this role"}</h2>
                 <ul className="m-0 mt-4 flex list-none flex-wrap gap-2 p-0">
                   {job.skills.map((skill) => (
-                    <li key={skill} className="[unicode-bidi:plaintext] inline-flex h-10 items-center rounded-ts-chip border border-ts-line bg-ts-surface px-4 text-sm font-semibold text-ts-ink">
+                    <li key={skill} className="[unicode-bidi:plaintext] inline-flex h-10 items-center rounded-ts-chip bg-ts-slate-tint px-4 text-sm font-medium text-ts-ink">
                       {skill}
                     </li>
                   ))}
@@ -152,7 +152,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
           </article>
 
           <aside className="flex min-w-0 flex-col gap-6 min-[1000px]:sticky min-[1000px]:top-8">
-            <div className="rounded-ts-lg border border-ts-line bg-ts-surface p-6">
+            <div className="rounded-ts-lg bg-ts-surface p-6 shadow-ts-card">
               <h2 className="m-0 text-xl font-bold tracking-[-0.02em] text-ts-ink">{arabic ? "مهتم بهذه الوظيفة؟" : "Interested in this role?"}</h2>
               <p className="m-0 mt-2 text-[15px] leading-relaxed text-ts-muted">
                 {apply.kind === "external"
@@ -178,13 +178,13 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
               ) : null}
               <Link
                 href="/jobs"
-                className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-ts-md border border-ts-line bg-ts-surface px-6 text-sm font-bold text-ts-ink transition-colors hover:border-ts-primary hover:text-ts-primary-deep"
+                className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-ts-md border-[1.5px] border-ts-primary bg-transparent text-ts-primary hover:bg-ts-primary-tint px-6 text-sm font-medium transition-colors"
               >
                 {arabic ? "تصفح وظائف أخرى" : "Browse more roles"}
               </Link>
             </div>
 
-            <div className="rounded-ts-lg border border-ts-line bg-ts-surface p-6">
+            <div className="rounded-ts-lg bg-ts-surface p-6 shadow-ts-card">
               <h2 className="m-0 text-base font-bold text-ts-ink">{arabic ? "تفاصيل الوظيفة" : "Role details"}</h2>
               <ul className="m-0 mt-4 flex list-none flex-col p-0">
                 {facts.map((fact, index) => {
@@ -202,7 +202,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
               </ul>
             </div>
 
-            <Link href={companyHref} className="group flex items-center gap-4 rounded-ts-lg border border-ts-line bg-ts-surface p-6 transition-colors hover:border-ts-primary">
+            <Link href={companyHref} className="group flex items-center gap-4 rounded-ts-lg bg-ts-surface p-6 shadow-ts-card transition-shadow hover:shadow-ts-lift">
               <CompanyAvatar name={name} logoUrl={job.company.logoUrl} />
               <span className="min-w-0 flex-1">
                 <span className="block text-[15px] font-bold text-ts-ink group-hover:text-ts-primary-deep">{name}</span>

@@ -12,7 +12,7 @@ import { StoreBadges } from "@/components/public/store-badges";
 import { VerifiedBadge } from "@/components/public/verified-badge";
 import { listPublicCompanies } from "@/data/public-companies";
 import { listPublicJobs } from "@/data/public-jobs";
-import { getSessionUser } from "@/lib/auth/session";
+import { dashboardHrefFor, getSessionUser } from "@/lib/auth/session";
 import { dictionary } from "@/lib/i18n";
 import { categoryLabel, chipCategories, companiesCount, rolesCount, salaryLabel, showVolume } from "@/lib/labels";
 import { getPreferences } from "@/lib/locale";
@@ -24,7 +24,7 @@ import { Eyebrow, Stopped } from "@/components/brand-stop";
 const buttonPrimary =
   "inline-flex h-12 items-center justify-center gap-2 rounded-ts-md bg-ts-primary px-6 text-[15px] font-semibold text-ts-on-primary transition-colors hover:bg-ts-primary-deep";
 const buttonQuiet =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-ts-md border border-ts-line bg-ts-surface px-6 text-[15px] font-semibold text-ts-ink transition-colors hover:border-ts-primary hover:text-ts-primary-deep";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-ts-md border-[1.5px] border-ts-primary bg-transparent text-ts-primary hover:bg-ts-primary-tint px-6 text-[15px] font-medium transition-colors";
 const sectionPad = "py-[clamp(3.5rem,8vw,6.5rem)]";
 
 export default async function HomePage() {
@@ -36,6 +36,8 @@ export default async function HomePage() {
   ]);
   const copy = dictionary[locale];
   const arabic = locale === "ar";
+  // Signed in, "Get started" goes on to the workspace (or the app), never back to sign-up.
+  const startHref = user ? dashboardHrefFor(user) : "/auth/login?mode=signup";
 
   // Everything below is the live board (report RPT-2026-014 §6: the site showed
   // demo jobs and made-up totals). Each section hides itself when it is empty.
@@ -139,7 +141,7 @@ export default async function HomePage() {
 
       {/* Who is hiring — a quiet row of real employers, hidden until there are any. */}
       {hiring.length > 0 ? (
-        <section className="border-y border-ts-line-soft bg-ts-surface py-7">
+        <section className="border-y border-ts-line-soft bg-ts-paper py-7">
           <Container className="flex flex-col gap-4 min-[900px]:flex-row min-[900px]:flex-wrap min-[900px]:items-center min-[900px]:gap-x-9">
             <Eyebrow>{arabic ? "يوظّفون الآن" : "Hiring right now"}</Eyebrow>
             <div className="-mx-5 flex items-center gap-x-7 gap-y-3 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[900px]:mx-0 min-[900px]:flex-wrap min-[900px]:overflow-visible min-[900px]:px-0">
@@ -185,7 +187,7 @@ export default async function HomePage() {
                     : "Employers across the Gulf and Syria are joining now. Create your profile to be first in line."}
                 </p>
               </div>
-              <Link href="/auth/login?mode=signup" className={buttonPrimary}>
+              <Link href={startHref} className={buttonPrimary}>
                 {copy.sections.start} <ArrowRight size={17} aria-hidden="true" className="rtl:-scale-x-100" />
               </Link>
             </div>
@@ -195,7 +197,7 @@ export default async function HomePage() {
 
       {/* Browse by function — a hairline list, only once there is something to browse. */}
       {categories.length > 0 ? (
-        <section className={`border-y border-ts-line-soft bg-ts-surface ${sectionPad}`}>
+        <section className={`border-y border-ts-line-soft bg-ts-paper ${sectionPad}`}>
           <Container>
             <SectionHeading
               eyebrow={arabic ? "تصفّح حسب المجال" : "Browse by function"}
@@ -225,8 +227,8 @@ export default async function HomePage() {
       <section className={sectionPad} id="talent">
         <Container className="grid grid-cols-1 items-center gap-[clamp(2.5rem,5vw,4.5rem)] min-[1000px]:grid-cols-2">
           <div className="order-2 min-w-0 min-[1000px]:order-1">
-            <span className="grid size-11 place-items-center rounded-ts-md border border-ts-line-soft bg-ts-primary-tint text-ts-on-primary-tint">
-              <UsersRound size={20} aria-hidden="true" />
+            <span className="block text-ts-ink">
+              <UsersRound size={28} aria-hidden="true" />
             </span>
             <Eyebrow className="mt-5">{arabic ? "للباحثين عن عمل" : "For talent"}</Eyebrow>
             <h2 className="m-0 mt-3 text-[clamp(1.7rem,3vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-balance text-ts-ink">{copy.sections.seekerTitle}</h2>
@@ -245,7 +247,7 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
-            <Link href="/auth/login?mode=signup" className={`${buttonPrimary} mt-8 w-full min-[520px]:w-auto`}>
+            <Link href={startHref} className={`${buttonPrimary} mt-8 w-full min-[520px]:w-auto`}>
               {copy.sections.start} <ArrowRight size={17} aria-hidden="true" className="rtl:-scale-x-100" />
             </Link>
           </div>
@@ -253,7 +255,7 @@ export default async function HomePage() {
           {/* What the profile looks like, drawn as an empty frame: no invented
               person, company or match score (only a real profile produces those). */}
           <div aria-hidden="true" className="order-1 min-w-0 min-[1000px]:order-2">
-            <div className="rounded-ts-xl border border-ts-line bg-ts-surface p-6 shadow-ts-card">
+            <div className="rounded-ts-xl bg-ts-surface p-6 shadow-ts-card">
               <div className="flex items-center gap-4">
                 <span className="grid size-12 shrink-0 place-items-center rounded-ts-sm bg-ts-primary-tint text-ts-on-primary-tint">
                   <UsersRound size={20} />
@@ -281,7 +283,7 @@ export default async function HomePage() {
                 ))}
               </ul>
             </div>
-            <div className="mt-4 flex items-center gap-3 rounded-ts-lg border border-ts-line bg-ts-surface px-4 py-3 shadow-ts-card">
+            <div className="mt-4 flex items-center gap-3 rounded-ts-lg bg-ts-surface px-4 py-3 shadow-ts-card">
               <span className="grid size-7 place-items-center rounded-ts-sm bg-ts-success-tint text-ts-success">
                 <Check size={14} strokeWidth={2.5} />
               </span>
@@ -292,11 +294,11 @@ export default async function HomePage() {
       </section>
 
       {/* For employers */}
-      <section className={`border-y border-ts-line-soft bg-ts-surface ${sectionPad}`} id="employers">
+      <section className={`border-y border-ts-line-soft bg-ts-paper ${sectionPad}`} id="employers">
         <Container className="grid grid-cols-1 items-center gap-[clamp(2.5rem,5vw,4.5rem)] min-[1000px]:grid-cols-2">
           {/* The pipeline's stages, drawn as an empty frame: no invented candidates or scores. */}
           <div aria-hidden="true" className="min-w-0">
-            <div className="rounded-ts-xl border border-ts-line bg-ts-paper p-6 shadow-ts-card">
+            <div className="rounded-ts-xl bg-ts-surface p-6 shadow-ts-card">
               <div className="flex items-center gap-3 border-b border-ts-line-soft pb-4">
                 <BriefcaseBusiness size={17} className="shrink-0 text-ts-accent-deep" />
                 <span className="block h-3 w-2/5 rounded-ts-xs bg-ts-surface-2" />
@@ -321,8 +323,8 @@ export default async function HomePage() {
           </div>
 
           <div className="min-w-0">
-            <span className="grid size-11 place-items-center rounded-ts-md border border-ts-line-soft bg-ts-accent-tint text-ts-accent-deep">
-              <BriefcaseBusiness size={20} aria-hidden="true" />
+            <span className="block text-ts-ink">
+              <BriefcaseBusiness size={28} aria-hidden="true" />
             </span>
             <Eyebrow className="mt-5">{arabic ? "لأصحاب العمل" : "For employers"}</Eyebrow>
             <h2 className="m-0 mt-3 text-[clamp(1.7rem,3vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-balance text-ts-ink">{copy.sections.employerTitle}</h2>
@@ -341,7 +343,7 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
-            <Link href="/auth/login?mode=signup" className={`${buttonQuiet} mt-8 w-full min-[520px]:w-auto`}>
+            <Link href={startHref} className={`${buttonQuiet} mt-8 w-full min-[520px]:w-auto`}>
               {copy.sections.start} <ArrowRight size={17} aria-hidden="true" className="rtl:-scale-x-100" />
             </Link>
           </div>
@@ -364,7 +366,7 @@ export default async function HomePage() {
                 <li key={step.title} className="min-w-0 border-t border-ts-line pt-6">
                   <div className="flex items-center gap-3">
                     <Icon size={18} aria-hidden="true" className="shrink-0 text-ts-primary" />
-                    <span className="text-[11px] font-semibold tracking-[0.18em] text-ts-subtle uppercase">
+                    <span className="text-[13px] font-medium text-ts-subtle">
                       {arabic ? `الخطوة ${index + 1}` : `Step ${index + 1}`}
                     </span>
                   </div>

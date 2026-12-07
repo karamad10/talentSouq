@@ -115,7 +115,7 @@ export default async function DownloadPage() {
       {links.apk ? (
         <section className="py-[clamp(2rem,5vw,3.5rem)]">
           <Container className="max-w-3xl">
-            <div className="rounded-ts-lg border border-ts-line bg-ts-surface p-6">
+            <div className="rounded-ts-lg bg-ts-surface p-6 shadow-ts-card">
               <h2 className="m-0 text-xl font-bold tracking-[-0.02em] text-ts-ink">
                 {arabic
                   ? "تحميل مباشر لأجهزة Android"
