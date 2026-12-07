@@ -1,12 +1,19 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { authRedirectPath } from "@/lib/auth/redirects";
+import { canonicalRedirect } from "@/lib/auth/web-origin";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { webWorkspaceOpen } from "@/lib/workspace-flag";
 
 const protectedPrefixes = ["/seeker", "/employer"];
 
 export async function proxy(request: NextRequest) {
+  // One host in production. Sign-in keeps its one-time PKCE key in a cookie on
+  // the host where it started and always returns to the canonical origin, so a
+  // login begun on www. or *.vercel.app failed with "code verifier not found".
+  const canonical = canonicalRedirect(request.nextUrl, process.env.VERCEL_ENV);
+  if (canonical) return NextResponse.redirect(canonical, 308);
+
   const env = getSupabaseEnv();
   let response = NextResponse.next({ request });
   const pathname = request.nextUrl.pathname;

@@ -52,3 +52,19 @@ export function resolveWebOrigin({ configuredOrigin, host, forwardedHost, forwar
 export function configuredWebOrigin() {
   return process.env.APP_URL ?? process.env.NEXT_PUBLIC_SITE_URL;
 }
+
+/**
+ * In production, the URL on the canonical origin for a request that arrived on
+ * any other host (www., the *.vercel.app alias), or null when no move is
+ * needed. Previews and local runs are left alone, as is /.well-known (app links).
+ */
+export function canonicalRedirect(url: URL, vercelEnv: string | undefined): URL | null {
+  if (vercelEnv !== "production") return null;
+  if (url.pathname.startsWith("/.well-known/")) return null;
+
+  const canonical = new URL(resolveWebOrigin({ configuredOrigin: configuredWebOrigin() }));
+  if (url.host === canonical.host) return null;
+
+  const target = new URL(`${url.pathname}${url.search}`, canonical);
+  return target;
+}

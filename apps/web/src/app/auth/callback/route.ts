@@ -2,6 +2,13 @@ import { NextResponse, type NextRequest } from "next/server";
 import { authRedirectPath, safeRelativePath } from "@/lib/auth/redirects";
 import { createClient } from "@/lib/supabase/server";
 
+const SIGN_IN_EXPIRED = "That sign-in didn't finish. Please try again.";
+
+/** Supabase's PKCE and expired-link errors are developer text; show one plain sentence. */
+function friendlyAuthError(message: string) {
+  return /code verifier|pkce|flow state|invalid.*(grant|code)|expired/i.test(message) ? SIGN_IN_EXPIRED : message;
+}
+
 export async function GET(request: NextRequest) {
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get("code");
@@ -10,7 +17,7 @@ export async function GET(request: NextRequest) {
 
   if (providerError) {
     return NextResponse.redirect(
-      new URL(authRedirectPath({ error: providerError, next }), request.url)
+      new URL(authRedirectPath({ error: friendlyAuthError(providerError), next }), request.url)
     );
   }
 
@@ -23,7 +30,7 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (error) {
-      return NextResponse.redirect(new URL(authRedirectPath({ error: error.message, next }), request.url));
+      return NextResponse.redirect(new URL(authRedirectPath({ error: friendlyAuthError(error.message), next }), request.url));
     }
   } catch {
     return NextResponse.redirect(new URL(authRedirectPath({ error: "Supabase is not configured for this environment yet.", next }), request.url));
