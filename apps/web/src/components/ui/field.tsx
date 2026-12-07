@@ -3,7 +3,8 @@ import type { InputHTMLAttributes, LabelHTMLAttributes, ReactNode } from "react"
 import { cn } from "@/lib/cn";
 
 export const inputVariants = cva(
-  "w-full min-w-0 border-[1.5px] border-ts-field bg-ts-surface-2 text-ts-ink outline-none transition-colors placeholder:text-ts-subtle focus:border-ts-focus focus:bg-ts-surface focus:ring-3 focus:ring-ts-focus-ring",
+  // Refresh fields: white with a fine border; the focus halo marks the active one.
+  "w-full min-w-0 border border-ts-field bg-ts-surface text-ts-ink outline-none transition-colors placeholder:text-ts-subtle focus:border-ts-focus focus:ring-3 focus:ring-ts-focus-ring",
   {
     variants: {
       size: {
@@ -33,7 +34,7 @@ type FieldProps = InputVariants &
 export function Field({ label, error, size, className, id, labelProps, ...props }: FieldProps) {
   const inputId = id ?? props.name;
   return (
-    <div className="mb-4.5 grid gap-1.5 text-sm font-semibold">
+    <div className="mb-4.5 grid gap-1.5 text-sm font-medium text-ts-muted">
       <label htmlFor={inputId} {...labelProps}>
         {label}
       </label>

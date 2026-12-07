@@ -110,7 +110,7 @@ export function NotificationList({ items, storageKey }: { items: NotificationRow
       {Object.entries(groups).map(([group, groupRows]) => (
         <section key={group} className="flex flex-col gap-2.5">
           <h2 className="m-0 text-xs font-bold tracking-[0.08em] text-ts-muted uppercase">{group}</h2>
-          <ul className="m-0 flex list-none flex-col overflow-hidden rounded-ts-xl border border-ts-line-soft bg-ts-surface p-0 shadow-ts-card">
+          <ul className="m-0 flex list-none flex-col overflow-hidden rounded-ts-xl border border-transparent bg-ts-surface p-0 shadow-ts-card">
             {groupRows.map((row, index) => {
               const kind = row.kind ?? "system";
               const Icon = KIND_ICON[kind] ?? BellRing;

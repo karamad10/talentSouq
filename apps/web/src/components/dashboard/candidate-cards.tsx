@@ -21,7 +21,7 @@ function Detail({ label, value }: { label: string; value: string }) {
  */
 export function TalentCard({ candidate }: { candidate: TalentProfile }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-ts-xl border border-ts-line-soft bg-ts-surface shadow-ts-card transition-colors hover:border-ts-line-soft">
+    <article className="flex flex-col overflow-hidden rounded-ts-xl border border-transparent bg-ts-surface shadow-ts-card transition-colors hover:border-ts-line-soft">
       <div className="flex items-start gap-3.5 px-5 pt-5 pb-4">
         <PersonAvatar name={candidate.name} size="lg" />
         <div className="min-w-0 flex-1">

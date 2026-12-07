@@ -70,7 +70,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
               role="search"
               className="mt-8 flex flex-col items-stretch gap-3 rounded-ts-lg border border-ts-line bg-ts-surface-2/50 p-3 min-[700px]:flex-row min-[700px]:flex-wrap min-[700px]:items-center"
             >
-              <label className="flex h-14 w-full min-w-0 items-center gap-3 rounded-ts-md border-[1.5px] border-ts-field bg-ts-surface-2 px-4 transition-colors focus-within:border-ts-focus focus-within:bg-ts-surface min-[700px]:w-auto min-[700px]:flex-1">
+              <label className="flex h-14 w-full min-w-0 items-center gap-3 rounded-ts-md border border-ts-field bg-ts-surface px-4 transition-colors focus-within:border-ts-focus focus-within:bg-ts-surface min-[700px]:w-auto min-[700px]:flex-1">
                 <Search size={19} aria-hidden="true" className="shrink-0 text-ts-muted" />
                 <span className="sr-only">{arabic ? "ابحث عن شركة" : "Search companies"}</span>
                 <input

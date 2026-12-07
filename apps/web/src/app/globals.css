@@ -31,9 +31,11 @@
   --shadow-sm: var(--shadow-sm);
   --shadow-lg: var(--shadow-lg);
 
+  /* The app's "Refresh" type: Instrument Sans for text, Bricolage Grotesque
+     for headlines (apps/mobile/src/theme/tokens.ts, refreshFamilies). */
   --font-sans: var(--font-inter), Arial, sans-serif;
   --font-arabic: var(--font-arabic), Arial, sans-serif;
-  --font-display: var(--font-inter), Arial, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), Arial, sans-serif;
 
   /* Command Deck workspace tokens (mobile-parity --ts-* set, light+dark via :root/[data-theme]) */
   --color-ts-paper: var(--ts-paper);
@@ -68,13 +70,14 @@
      buttons, inputs and cards; lg and xl are kept as card aliases (12) so the
      existing classes follow the scale; 2xl (24) is for large panels. Fully
      round is only for true circles: dots, rings, progress tracks, counters. */
-  --radius-ts-xs: 4px;
-  --radius-ts-chip: 8px;
-  --radius-ts-sm: 8px;
-  --radius-ts-md: 12px;
-  --radius-ts-lg: 12px;
-  --radius-ts-xl: 12px;
-  --radius-ts-2xl: 24px;
+  /* Refresh's near-square corners (2 · 4 · 6 · 12), as in the app. */
+  --radius-ts-xs: 2px;
+  --radius-ts-chip: 4px;
+  --radius-ts-sm: 4px;
+  --radius-ts-md: 6px;
+  --radius-ts-lg: 6px;
+  --radius-ts-xl: 6px;
+  --radius-ts-2xl: 12px;
 
   --shadow-ts-card: var(--ts-shadow-card);
   --shadow-ts-lift: var(--ts-shadow-lift);
@@ -108,49 +111,50 @@
   --danger-pale: color-mix(in srgb, var(--danger) 12%, var(--surface));
   --attention: #9a5b19;
   --attention-pale: color-mix(in srgb, var(--orange) 20%, var(--surface));
-  --shadow-sm: 0 8px 24px rgba(6, 29, 36, .07);
-  --shadow-lg: 0 28px 80px rgba(6, 29, 36, .14);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 12px;
+  --shadow-sm: 0 2px 10px rgba(15, 61, 53, .06);
+  --shadow-lg: 0 18px 50px rgba(15, 61, 53, .10);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
   --container: 1180px;
-  /* Mobile parity tokens: use these for new product workspace UI. */
-  /* Mobile parity: every value below is the app's light palette. */
-  --ts-paper: #E7EDF0;
-  /* The home hero's ground (review, Oct 2026): a lighter paper under the glow. */
-  --ts-hero: #F5F7F7;
+  /* Mobile parity: the app's Refresh palette (light). Forest ink and actions,
+     warm paper, flat white cards, a pale-orange soft accent. */
+  --ts-paper: #F3F3F1;
+  /* The home hero's ground: a shade lighter than the paper. */
+  --ts-hero: #F7F7F5;
   --ts-surface: #FFFFFF;
-  --ts-surface-2: #DCE5E9;
-  --ts-ink: #0B1B23;
-  --ts-muted: #48575F;
-  --ts-subtle: #526067;
-  --ts-line: #B7C4CA;
-  /* Hairline for card edges and list dividers. Deliberately lighter than
-     --ts-line: at dashboard density the stronger line reads as clutter. */
-  --ts-line-soft: #D2DCE0;
-  --ts-field-border: #75838A;
-  --ts-shadow-card: 0 1px 2px rgba(11, 27, 35, .05);
-  --ts-shadow-lift: 0 6px 20px rgba(11, 27, 35, .08);
-  --ts-primary: #0E6E63;
-  --ts-primary-deep: #0B5A51;
-  --ts-primary-tint: #D3E8E3;
-  --ts-on-primary-tint: #0B5A51;
+  --ts-surface-2: #EFF3F6;
+  --ts-ink: #0F3D35;
+  --ts-muted: #46605A;
+  --ts-subtle: #566C67;
+  --ts-line: #D5DCD9;
+  /* Hairline for card edges and list dividers. */
+  --ts-line-soft: #E2E6E4;
+  /* Refresh fields: white with a fine border. */
+  --ts-field-border: #C5CFCB;
+  --ts-shadow-card: 0 2px 10px rgba(15, 61, 53, .06);
+  --ts-shadow-lift: 0 8px 24px rgba(15, 61, 53, .09);
+  --ts-primary: #0F3D35;
+  --ts-primary-deep: #0A2C26;
+  /* The soft accent is pale orange with deep-orange text; actions stay forest. */
+  --ts-primary-tint: #FCE8D6;
+  --ts-on-primary-tint: #8A4508;
   --ts-on-primary: #FFFFFF;
-  --ts-focus: #0B7F72;
-  --ts-focus-ring: #BFE3DD;
+  --ts-focus: #1D7F69;
+  --ts-focus-ring: #CDE7DF;
   --ts-accent: #EA7C20;
   /* Text on the orange: dark in both themes (white on #EA7C20 is 2.7:1). */
-  --ts-on-accent: #0B1B23;
+  --ts-on-accent: #0F3D35;
   --ts-accent-deep: #8A4B0A;
-  --ts-accent-tint: #F8E4D2;
+  --ts-accent-tint: #FBE1CB;
   --ts-success: #177344;
-  --ts-success-tint: #D6E9DE;
+  --ts-success-tint: #DCEDE3;
   --ts-danger: #B42318;
   --ts-danger-tint: #F8DED9;
-  --ts-slate-tint: #DDE4E7;
-  --ts-radius-sm: 8px;
-  --ts-radius-md: 12px;
-  --ts-radius-lg: 12px;
+  --ts-slate-tint: #E7ECEA;
+  --ts-radius-sm: 4px;
+  --ts-radius-md: 6px;
+  --ts-radius-lg: 6px;
   /* Workspace sizing system: compact, readable, and based on a 4/8px rhythm. */
   --ts-space-025: 2px;
   --ts-space-050: 4px;
@@ -172,7 +176,7 @@
   --ts-text-section: 1.25rem;
   --ts-text-page: clamp(1.875rem, 2.6vw, 2.5rem);
   --ts-space-screen: 20px;
-  --surface-strong: #0B1B23;
+  --surface-strong: #0F3D35;
   --on-surface-strong: #FFFFFF;
   --on-surface-strong-muted: rgba(255, 255, 255, .74);
   --text-body: var(--ts-text-body);
@@ -184,28 +188,26 @@
 [data-theme="dark"] {
   --coral-dark: #EF9748;
   --attention: #F2C68C;
-  /* The app's dark palette. */
-  --ts-paper: #070C0E;
-  --ts-hero: #0B1B23;
-  --ts-surface: #141D21;
-  --ts-surface-2: #232E33;
-  --ts-ink: #E8EDEE;
-  --ts-muted: #9BA9AE;
-  --ts-subtle: #8B989D;
-  --ts-line: #3C4A50;
-  --ts-line-soft: #2F3B40;
-  --ts-field-border: #7A888D;
+  /* The app's Refresh palette (dark). */
+  --ts-paper: #08110F;
+  --ts-hero: #0B1714;
+  --ts-surface: #111C19;
+  --ts-surface-2: #1B2925;
+  --ts-ink: #E7F0EC;
+  --ts-muted: #A2B3AD;
+  --ts-subtle: #8FA19B;
+  --ts-line: #33433E;
+  --ts-line-soft: #26342F;
+  --ts-field-border: #3A4A45;
   --ts-shadow-card: 0 1px 2px rgba(0, 0, 0, .3);
   --ts-shadow-lift: 0 6px 20px rgba(0, 0, 0, .4);
-  --ts-primary: #33AC9C;
-  --ts-primary-deep: #48BCAB;
-  /* Tints are surfaces, never text: text on this one is ink (--ts-on-primary-tint). */
-  --ts-primary-tint: #3A4A46;
-  --ts-on-primary-tint: #E8EDEE;
-  /* Dark text on the dark-theme green, as in the app: white on #33AC9C is 2.6:1. */
-  --ts-on-primary: #04211E;
-  --ts-focus: #5CD0BE;
-  --ts-focus-ring: #24544E;
+  --ts-primary: #5CC3A5;
+  --ts-primary-deep: #72CFB3;
+  --ts-primary-tint: #3A2A1C;
+  --ts-on-primary-tint: #F5C49A;
+  --ts-on-primary: #05201A;
+  --ts-focus: #7FDCC0;
+  --ts-focus-ring: #1F4A3F;
   --ts-accent: #EA7C20;
   --ts-accent-deep: #EF9748;
   --ts-accent-tint: #3A2E22;
@@ -213,10 +215,10 @@
   --ts-success-tint: #17321F;
   --ts-danger: #F0706A;
   --ts-danger-tint: #351814;
-  --ts-slate-tint: #232E33;
-  --surface-strong: #1B2427;
-  --on-surface-strong: #E8EDEE;
-  --on-surface-strong-muted: #B8C4C8;
+  --ts-slate-tint: #1B2925;
+  --surface-strong: #0F2A24;
+  --on-surface-strong: #E7F0EC;
+  --on-surface-strong-muted: #B8C8C2;
   --shadow-sm: 0 8px 24px rgba(0, 0, 0, .2);
   --shadow-lg: 0 28px 80px rgba(0, 0, 0, .3);
 }
@@ -245,7 +247,7 @@ form[data-pending="true"] button[type="submit"] { position: relative; color: tra
 .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; color: var(--ts-muted); font-size: 13px; font-weight: 500; letter-spacing: 0; line-height: 1.3; }
 .eyebrow::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 999px; background: var(--ts-accent); }
 h1, h2, h3, p { margin-top: 0; }
-h1, h2, h3 { color: var(--ink-deep); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
+h1, h2, h3 { color: var(--ink-deep); font-family: var(--font-display); font-weight: 500; line-height: 1.08; letter-spacing: -0.03em; }
 h1 { font-size: clamp(2.15rem, 7vw, 6.7rem); }
 h2 { font-size: clamp(1.65rem, 4.5vw, 4.2rem); }
 
@@ -269,7 +271,7 @@ h2 { font-size: clamp(1.65rem, 4.5vw, 4.2rem); }
 .icon-button span { font-size: 11px; font-weight: 600; }
 .theme-button { width: 38px; }
 
-.button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 24px; border: 1.5px solid transparent; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+.button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 24px; border: 1.5px solid transparent; border-radius: var(--radius-ts-md); font-size: 15px; font-weight: 500; cursor: pointer; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
 .button:hover { transform: translateY(-2px); }
 .button:disabled { cursor: not-allowed; opacity: .58; transform: none; }
 .button:disabled:hover { transform: none; }
@@ -278,7 +280,9 @@ h2 { font-size: clamp(1.65rem, 4.5vw, 4.2rem); }
 .route-loading, .route-error { display: grid; min-height: 100vh; place-items: center; padding: 24px; background: var(--paper); text-align: center; }.route-loading { grid-template-columns: auto auto; gap: 14px; align-content: center; }.route-loading-mark { width: 28px; height: 28px; border: 3px solid var(--teal-pale); border-top-color: var(--teal); border-radius: 50%; animation: button-spin .8s linear infinite; }.route-loading strong, .route-error h1 { color: var(--ink-deep); }.route-loading p, .route-error p:not(.eyebrow) { margin: 4px 0 0; color: var(--ink-soft); font-size: 14px; }.route-error > div { max-width: 430px; }.route-error .eyebrow { justify-content: center; }.route-error h1 { margin-bottom: 12px; font-size: clamp(2rem, 5vw, 3rem); }.route-error .button { margin-top: 22px; }
 .button-primary { color: var(--ts-on-primary); background: var(--teal); }
 .button-primary:hover { background: var(--teal-dark); }
-.button-secondary { border-color: var(--ts-field-border); background: var(--surface); }
+/* Refresh: an outline in the brand green, no fill. */
+.button-secondary { border-color: var(--ts-primary); color: var(--ts-primary); background: transparent; }
+.button-secondary:hover { background: var(--ts-primary-tint); }
 .button-full { width: 100%; }
 
 
@@ -305,7 +309,7 @@ html[dir="rtl"] .back-link svg { transform: scaleX(-1); }
 .auth-form h2 { margin-bottom: 12px; font-size: 40px; }.auth-form > p:not(.eyebrow, .switch-auth, .form-note) { margin-bottom: 30px; color: var(--ink-soft); }
 .field { display: grid; gap: 7px; margin-bottom: 18px; font-size: 13px; font-weight: 600; }
 /* The app's input (src/ui/Input.tsx): filled at rest, white with a focus halo when active. */
-.field input { height: 50px; padding-inline: 15px; border: 1.5px solid var(--ts-field-border); border-radius: 10px; color: var(--ink); background: var(--ts-surface-2); outline: 0; transition: background .15s, border-color .15s, box-shadow .15s; }
+.field input { height: 50px; padding-inline: 15px; border: 1px solid var(--ts-field-border); border-radius: var(--radius-ts-md); color: var(--ink); background: var(--ts-surface); outline: 0; transition: background .15s, border-color .15s, box-shadow .15s; }
 .field input:focus { border-color: var(--ts-focus); background: var(--ts-surface); box-shadow: 0 0 0 3px var(--ts-focus-ring); }
 .role-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 0 0 24px; padding: 0; border: 0; }
 .role-choice legend { grid-column: 1 / -1; margin-bottom: 4px; font-size: 13px; font-weight: 600; }

@@ -220,7 +220,7 @@ export function MessagesWorkspace({
             required
             rows={2}
             placeholder={`Reply to ${active.name.split(" ")[0]}… (Enter to send)`}
-            className="min-h-12 w-full min-w-0 flex-1 resize-y rounded-ts-md border-[1.5px] border-ts-field bg-ts-surface-2 px-4 py-3 text-sm leading-relaxed text-ts-ink outline-none transition-colors placeholder:text-ts-muted focus:border-ts-focus focus:bg-ts-surface focus:ring-3 focus:ring-ts-focus-ring"
+            className="min-h-12 w-full min-w-0 flex-1 resize-y rounded-ts-md border border-ts-field bg-ts-surface px-4 py-3 text-sm leading-relaxed text-ts-ink outline-none transition-colors placeholder:text-ts-muted focus:border-ts-focus focus:bg-ts-surface focus:ring-3 focus:ring-ts-focus-ring"
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault();

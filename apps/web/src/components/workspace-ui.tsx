@@ -64,7 +64,7 @@ export function HeaderAction({ href, children, tone = "secondary" }: { href: Rou
         "inline-flex h-11 items-center justify-center gap-2 rounded-ts-md px-5 text-sm font-bold transition-colors",
         tone === "primary"
           ? "bg-ts-primary text-ts-on-primary hover:bg-ts-primary-deep"
-          : "border border-ts-line-soft bg-ts-surface text-ts-ink shadow-ts-card hover:border-ts-line hover:bg-ts-surface-2"
+          : "border border-transparent bg-ts-surface text-ts-ink shadow-ts-card hover:border-ts-line hover:bg-ts-surface-2"
       )}
     >
       {children}
@@ -123,7 +123,7 @@ export function PageSection({ title, description, action, children, className }:
 /** The controls card that sits between a page's metrics and its results. */
 export function Toolbar({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("flex flex-col gap-4 rounded-ts-xl border border-ts-line-soft bg-ts-surface p-5 shadow-ts-card max-[680px]:p-4", className)}>
+    <div className={cn("flex flex-col gap-4 rounded-ts-xl border border-transparent bg-ts-surface p-5 shadow-ts-card max-[680px]:p-4", className)}>
       {children}
     </div>
   );

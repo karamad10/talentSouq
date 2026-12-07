@@ -35,7 +35,7 @@ export default async function JobImage({ params }: { params: Promise<{ id: strin
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           {iconSrc ? <img src={iconSrc} width={72} height={72} style={{ borderRadius: 16 }} alt="" /> : null}
           {/* One line on purpose: a line break between the spans renders as a space. */}
-          <div style={{ display: "flex", fontSize: 40, fontWeight: 700, letterSpacing: -1 }}><span style={{ color: "#33AC9C" }}>Talent</span><span style={{ color: "#EA7C20" }}>Souq</span></div>
+          <div style={{ display: "flex", fontSize: 40, fontWeight: 700, letterSpacing: -1 }}><span style={{ color: "#0F3D35" }}>Talent</span><span style={{ color: "#EA7C20" }}>Souq</span></div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           {safeCompany ? <div style={{ fontSize: 34, color: "#B8C4C8" }}>{safeCompany}</div> : null}

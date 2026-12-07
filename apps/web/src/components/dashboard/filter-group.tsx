@@ -17,7 +17,7 @@ export function FilterGroup({
 }) {
   return (
     <fieldset className={cn("m-0 min-w-0 border-0 p-0", className)}>
-      <legend className="mb-2.5 flex items-center gap-2 p-0 text-xs font-bold tracking-[0.06em] text-ts-muted uppercase">
+      <legend className="mb-2.5 flex items-center gap-2 p-0 text-[13px] font-medium text-ts-muted">
         {title}
         {selected.length > 0 ? (
           <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ts-primary px-1.5 text-[11px] font-bold text-ts-on-primary">{selected.length}</span>
@@ -29,8 +29,9 @@ export function FilterGroup({
             <input type="checkbox" name={name ?? title} value={value} defaultChecked={selected.includes(value)} className="peer sr-only" />
             <span
               className={
-                "inline-flex h-9 items-center rounded-ts-chip border border-ts-field px-3.5 text-[13px] font-medium text-ts-ink transition-colors " +
-                "hover:bg-ts-surface-2 peer-checked:border-ts-primary peer-checked:bg-ts-primary peer-checked:text-ts-on-primary " +
+                // Refresh chips: no outline, a soft fill at rest, solid forest when picked.
+                "inline-flex h-9 items-center rounded-ts-chip bg-ts-slate-tint px-3.5 text-[13px] font-medium text-ts-ink transition-colors " +
+                "hover:brightness-95 peer-checked:bg-ts-primary peer-checked:text-ts-on-primary " +
                 "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ts-primary"
               }
             >
@@ -82,7 +83,7 @@ export function FilterSelect({
       <select
         name={name}
         defaultValue={value}
-        className="h-11 w-full rounded-ts-md border-[1.5px] border-ts-field bg-ts-surface-2 px-3 text-sm font-medium text-ts-ink outline-none transition-colors focus:border-ts-focus focus:bg-ts-surface focus:ring-3 focus:ring-ts-focus-ring"
+        className="h-11 w-full rounded-ts-md border border-ts-field bg-ts-surface px-3 text-sm font-medium text-ts-ink outline-none transition-colors focus:border-ts-focus focus:bg-ts-surface focus:ring-3 focus:ring-ts-focus-ring"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>

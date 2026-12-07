@@ -170,7 +170,9 @@ export function WorkspaceNav({ active }: { active: WorkspaceRole }) {
                     // Only the four primary items are tabs; the rest wait in the sheet.
                     !item.primary && "hidden min-[981px]:flex group-data-[open=true]/nav:flex",
                     current
-                      ? "text-ts-primary-deep min-[981px]:bg-ts-primary-tint min-[981px]:font-semibold group-data-[open=true]/nav:bg-ts-primary-tint group-data-[open=true]/nav:font-semibold"
+                      // Refresh: no pill behind the active item (as the app's tab bar):
+                      // ink text, semibold, on the plain rail.
+                      ? "text-ts-ink min-[981px]:bg-ts-surface min-[981px]:font-semibold min-[981px]:shadow-ts-card group-data-[open=true]/nav:font-semibold"
                       : "text-ts-muted hover:text-ts-ink min-[981px]:hover:bg-ts-surface-2 group-data-[open=true]/nav:hover:bg-ts-surface-2"
                   )}
                 >

@@ -6,15 +6,16 @@ export type TabItem = { label: string; href: Route; count?: number; current: boo
 
 export function Tabs({ items, ariaLabel, className }: { items: TabItem[]; ariaLabel: string; className?: string }) {
   return (
-    <nav aria-label={ariaLabel} className={cn("flex flex-wrap items-center gap-2", className)}>
+    // Refresh: underlined text tabs on a hairline, as in the app.
+    <nav aria-label={ariaLabel} className={cn("flex flex-wrap items-center gap-6 border-b border-ts-line-soft", className)}>
       {items.map((item) => (
         <Link
           key={item.label}
           href={item.href}
           aria-current={item.current ? "page" : undefined}
           className={cn(
-            "inline-flex h-10 items-center gap-2 rounded-ts-chip px-4 text-sm font-semibold transition-colors",
-            item.current ? "bg-ts-primary-tint text-ts-on-primary-tint" : "text-ts-muted hover:bg-ts-surface-2 hover:text-ts-ink"
+            "-mb-px inline-flex h-11 items-center gap-2 border-b-2 text-[15px] transition-colors",
+            item.current ? "border-ts-primary font-semibold text-ts-ink" : "border-transparent text-ts-muted hover:text-ts-ink"
           )}
         >
           {item.label}
@@ -22,7 +23,7 @@ export function Tabs({ items, ariaLabel, className }: { items: TabItem[]; ariaLa
             <span
               className={cn(
                 "inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-full px-1.5 text-xs font-bold",
-                item.current ? "bg-ts-surface text-ts-primary-deep" : "bg-ts-slate-tint text-ts-muted"
+                item.current ? "bg-ts-primary text-ts-on-primary" : "bg-ts-slate-tint text-ts-muted"
               )}
             >
               {item.count}
