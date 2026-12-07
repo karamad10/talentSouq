@@ -127,7 +127,7 @@ export default async function CareerPage({ params }: { params: Promise<{ slug: s
               <h2 className="m-0 text-2xl font-bold tracking-[-0.025em] text-ts-ink">{arabic ? "الحياة في الشركة" : "Life here"}</h2>
               <div className="mt-6 grid grid-cols-1 gap-6 min-[900px]:grid-cols-2">
                 {stories.map((story) => (
-                  <article key={story.id} className="flex min-w-0 flex-col gap-3 rounded-ts-lg border border-ts-line bg-ts-surface p-6">
+                  <article key={story.id} className="flex min-w-0 flex-col gap-3 rounded-ts-lg bg-ts-surface p-6 shadow-ts-card">
                     {story.imageUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element -- story images live in Supabase Storage
                       <img src={story.imageUrl} alt="" loading="lazy" className="aspect-[16/9] w-full rounded-ts-md object-cover" />

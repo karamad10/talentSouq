@@ -29,7 +29,7 @@ export function JobSearchForm({
       action="/jobs"
       role="search"
       className={cn(
-        "flex max-w-2xl flex-col items-stretch gap-2 rounded-ts-xl border border-ts-line bg-ts-surface p-2 shadow-ts-card transition-shadow focus-within:shadow-ts-lift min-[700px]:flex-row min-[700px]:items-center min-[700px]:rounded-ts-lg",
+        "flex max-w-2xl flex-col items-stretch gap-2 rounded-ts-xl bg-ts-surface p-2 shadow-ts-card transition-shadow focus-within:shadow-ts-lift min-[700px]:flex-row min-[700px]:items-center min-[700px]:rounded-ts-lg",
         className
       )}
     >

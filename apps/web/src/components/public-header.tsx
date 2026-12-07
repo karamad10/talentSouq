@@ -38,7 +38,7 @@ export function PublicHeader({ locale, theme = "light", overlay = false, user = 
     <header
       className={cn(
         "z-30 w-full",
-        overlay ? "absolute inset-x-0 top-0 text-white" : "sticky top-0 border-b border-ts-line bg-ts-surface/95 text-ts-ink backdrop-blur"
+        overlay ? "absolute inset-x-0 top-0 text-white" : "sticky top-0 border-b border-ts-line-soft bg-ts-paper/95 text-ts-ink backdrop-blur"
       )}
     >
       <div className="mx-auto flex h-20 w-full max-w-[1240px] items-center gap-4 px-8 max-[900px]:gap-3 max-[680px]:h-18 max-[680px]:px-5">
