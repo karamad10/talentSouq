@@ -331,7 +331,15 @@ html[dir="rtl"] .back-link svg { transform: scaleX(-1); }
 .minor-form-link { justify-self: end; margin: -6px 0 18px; color: var(--teal); font-size: 12px; font-weight: 500; }
 .form-divider { display: flex; align-items: center; gap: 14px; margin-block: 26px; color: var(--ink-soft); font-size: 11px; }
 .form-divider::before, .form-divider::after { flex: 1; height: 1px; content: ""; background: var(--line); }
-.social-buttons { display: grid; grid-template-columns: 1fr; gap: 10px; }.social-buttons form { display: contents; }.google-g { color: #4285f4; font-weight: 500; }
+.social-buttons { display: grid; grid-template-columns: 1fr; gap: 10px; }.social-buttons form { display: contents; }
+.social-button { width: 100%; min-height: 50px; gap: 10px; font-size: 16px; font-weight: 600; }
+.social-apple { border-color: #000; color: #fff; background: #000; }
+.social-apple:hover { background: #1f1f1f; }
+.social-google { border: 1px solid var(--line); color: var(--ink-deep); background: var(--surface); }
+.social-google:hover { background: var(--surface-soft); }
+[data-theme="dark"] .social-apple { border-color: #fff; color: #000; background: #fff; }
+[data-theme="dark"] .social-apple:hover { background: #e8e8e8; }
+.social-button:disabled { opacity: .5; cursor: not-allowed; }
 .switch-auth { margin-top: 26px; text-align: center; font-size: 13px; }.switch-auth a { color: var(--teal); font-weight: 500; }
 .form-note { padding: 12px; border-radius: 9px; color: var(--ink-soft); background: var(--surface-soft); font-size: 10px; line-height: 1.5; }
 
