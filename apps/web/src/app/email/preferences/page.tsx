@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false }
 };
 
-type Query = { t?: string; done?: string; saved?: string; lang?: string; invalid?: string };
+type Query = { t?: string; saved?: string; lang?: string; invalid?: string; unsubscribe?: string };
 
 const COPY = {
   en: {
@@ -28,6 +28,8 @@ const COPY = {
     daily: "Switch to daily",
     backOn: "Turn back on",
     unsubscribe: "Unsubscribe",
+    confirm: "Unsubscribe from job match emails?",
+    confirmBody: "You'll stop getting emails about new jobs that fit you. Or get just one a week, on Mondays.",
     invalid: "This link doesn't work any more.",
     invalidBody: "Change your emails in the TalentSouq app: Profile → Notification settings.",
     app: "Get the app"
@@ -43,6 +45,8 @@ const COPY = {
     daily: "التحويل إلى رسالة يومية",
     backOn: "إعادة التفعيل",
     unsubscribe: "إلغاء الاشتراك",
+    confirm: "إلغاء الاشتراك في رسائل الوظائف المناسبة؟",
+    confirmBody: "لن تصلك رسائل عن الوظائف الجديدة المناسبة لك. أو استلم رسالة واحدة فقط أسبوعياً، يوم الاثنين.",
     invalid: "هذا الرابط لم يعد يعمل.",
     invalidBody: "غيّر إعدادات الرسائل من تطبيق TalentSouq: الملف الشخصي ← إعدادات الإشعارات.",
     app: "حمّل التطبيق"
@@ -104,6 +108,20 @@ export default async function EmailPreferencesPage({ searchParams }: { searchPar
                 <Link href="/download" className={`${primary} mt-6`}>
                   {c.app}
                 </Link>
+              </>
+            ) : current.on && query.unsubscribe ? (
+              // From the email's unsubscribe link. Opening a link never changes
+              // anything (mail scanners open them all); one tap here does.
+              <>
+                <h1 className="m-0 mt-3 flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] text-ts-ink">
+                  <MailX size={26} aria-hidden="true" className="shrink-0 text-ts-muted" />
+                  {c.confirm}
+                </h1>
+                <p className="m-0 mt-3 text-[15px] text-ts-muted">{c.confirmBody}</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {choice("off", c.unsubscribe, primary)}
+                  {current.frequency === "weekly" ? null : choice("weekly", c.weekly, secondary)}
+                </div>
               </>
             ) : current.on ? (
               <>
