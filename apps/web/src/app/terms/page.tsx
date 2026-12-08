@@ -27,6 +27,15 @@ const sections: LegalSection[] = [
     ]
   },
   {
+    title: "Community rules: zero tolerance",
+    body: (
+      <>
+        <p>There is no tolerance on TalentSouq for objectionable content or abusive users. You must not post, send, or upload content that is hateful, harassing, threatening, sexually explicit, violent, defamatory, fraudulent (including fake jobs or requests for payment from candidates), or otherwise objectionable.</p>
+        <p>Every post, profile, job, and conversation in the app can be reported, and any user can be blocked. A blocked user can no longer message you, and you no longer see their posts or conversations. We review every report within 24 hours. We remove content that breaks these rules and suspend or permanently remove the accounts of users who post it.</p>
+      </>
+    )
+  },
+  {
     title: "Content and privacy",
     body: <p>You retain ownership of your content and grant TalentSouq a limited, worldwide licence to host, process, reproduce, and display it only as needed to provide, secure, and improve the service. Our <Link href="/privacy">Privacy Policy</Link> explains how personal data is handled.</p>
   },
@@ -36,11 +45,11 @@ const sections: LegalSection[] = [
   },
   {
     title: "Moderation and termination",
-    body: <p>We may review, restrict, hide, or remove content and may suspend or terminate accounts that violate these Terms, create risk, or are required to be restricted by law. You may stop using the service and delete your account in the app.</p>
+    body: <p>We automatically filter abusive language from posts and messages, act on reports within 24 hours, and may review, restrict, hide, or remove content and suspend or terminate accounts that violate these Terms, create risk, or are required to be restricted by law. You may stop using the service and delete your account in the app at any time (Profile, then Delete account).</p>
   },
   {
     title: "Third-party services",
-    body: <p>The service relies on providers including Supabase, Stripe, Expo, and Sentry and may link to third-party services. Their own terms and privacy practices apply. We are not responsible for third-party services outside our control.</p>
+    body: <p>The service relies on providers including Supabase (hosting and sign-in), Apple and Google (optional sign-in), Resend (email), Anthropic and Voyage AI (optional AI features), Stripe (website payments), Expo, and Sentry, and may link to third-party services. Their own terms and privacy practices apply. We are not responsible for third-party services outside our control.</p>
   },
   {
     title: "Disclaimers and liability",
@@ -64,7 +73,7 @@ export default async function TermsPage() {
       locale={locale}
       theme={theme}
       title={{ en: "Terms of Service", ar: "شروط الخدمة" }}
-      updated="2026-08-11"
+      updated="2026-12-08"
       summary="These Terms govern your use of TalentSouq. By creating an account or using the service, you agree to them. If you use TalentSouq for an organization, you confirm that you are authorized to bind that organization."
       sections={sections}
       related={{
