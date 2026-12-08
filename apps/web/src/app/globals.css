@@ -333,12 +333,12 @@ html[dir="rtl"] .back-link svg { transform: scaleX(-1); }
 .form-divider::before, .form-divider::after { flex: 1; height: 1px; content: ""; background: var(--line); }
 .social-buttons { display: grid; grid-template-columns: 1fr; gap: 10px; }.social-buttons form { display: contents; }
 .social-button { width: 100%; min-height: 50px; gap: 10px; font-size: 16px; font-weight: 600; }
-.social-apple { border-color: #000; color: #fff; background: #000; }
-.social-apple:hover { background: #1f1f1f; }
-.social-google { border: 1px solid var(--line); color: var(--ink-deep); background: var(--surface); }
-.social-google:hover { background: var(--surface-soft); }
-[data-theme="dark"] .social-apple { border-color: #fff; color: #000; background: #fff; }
-[data-theme="dark"] .social-apple:hover { background: #e8e8e8; }
+/* Apple allows black, white or white-with-outline: white-outline here (a pair
+   with Google, leaving the brand green the one filled button); both solid white in dark. */
+.social-apple, .social-google { border: 1px solid #000; color: #000; background: #fff; }
+.social-apple:hover, .social-google:hover { background: #f4f4f4; }
+[data-theme="dark"] .social-apple, [data-theme="dark"] .social-google { border-color: #fff; color: #000; background: #fff; }
+[data-theme="dark"] .social-apple:hover, [data-theme="dark"] .social-google:hover { background: #e8e8e8; }
 .social-button:disabled { opacity: .5; cursor: not-allowed; }
 .switch-auth { margin-top: 26px; text-align: center; font-size: 13px; }.switch-auth a { color: var(--teal); font-weight: 500; }
 .form-note { padding: 12px; border-radius: 9px; color: var(--ink-soft); background: var(--surface-soft); font-size: 10px; line-height: 1.5; }

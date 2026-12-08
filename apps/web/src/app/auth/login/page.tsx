@@ -171,8 +171,8 @@ export default async function LoginPage({
           <div className="form-divider">
             <span>{copy.divider}</span>
           </div>
-          {/* A matched pair, as in the app: Apple's black button first, then
-              Google's white one with its four-colour G; same height and radius. */}
+          {/* A matched pair, as in the app: Apple's white-outline button first, then
+              Google's, same outline, with its four-colour G. */}
           <div className="social-buttons">
             {appleWebSignInEnabled() ? (
               <form action={signInWithOAuth}>
