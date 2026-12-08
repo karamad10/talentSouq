@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { companyName } from "@/components/public/job-card";
 import { getPublicJob } from "@/data/public-jobs";
 import { BRAND } from "@/lib/brand";
 import { employmentTypeLabel, salaryLabel, workModeLabel } from "@/lib/labels";
@@ -22,7 +23,7 @@ export default async function JobImage({ params }: { params: Promise<{ id: strin
     getPublicJob(id),
     readFile(join(process.cwd(), "public", "brand", "icon.svg"), "utf8").catch(() => "")
   ]);
-  const company = job?.company.name || "A TalentSouq employer";
+  const company = job ? companyName(job, "en") : "A TalentSouq employer";
   const title = job && !ARABIC.test(job.title) ? job.title : "New role on TalentSouq";
   const safeCompany = ARABIC.test(company) ? "" : company;
   const salary = job && (job.salaryMin || job.salaryMax) ? salaryLabel(job.salaryMin, job.salaryMax, job.currency, "en") : null;

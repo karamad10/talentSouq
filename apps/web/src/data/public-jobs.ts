@@ -31,6 +31,8 @@ type JobCardRow = {
   company_career_slug: string | null;
   /** Vetted by a TRIOVATE admin (karehan migration 20261019120000_verified_employers). */
   company_verified?: boolean | null;
+  /** Posted by an agency for a client it keeps private (karehan migration 20261208090000_job_match_emails). */
+  is_confidential?: boolean | null;
 };
 
 /** `public_job` returns the same card plus the detail fields. */
@@ -72,6 +74,8 @@ export type PublicJob = {
   createdAt: string;
   deadline: string | null;
   summary: string;
+  /** The company is the posting agency; the client it hires for is not named. */
+  confidential: boolean;
   company: { name: string; logoUrl: string | null; industry: string | null; careerSlug: string | null; verified: boolean };
 };
 
@@ -125,6 +129,7 @@ export function toPublicJob(row: JobCardRow): PublicJob {
     createdAt: row.created_at,
     deadline: row.application_deadline,
     summary: row.summary ?? "",
+    confidential: row.is_confidential === true,
     company: {
       name: row.company_name?.trim() || "",
       logoUrl: row.company_logo_url,

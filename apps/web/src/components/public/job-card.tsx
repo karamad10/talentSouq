@@ -21,8 +21,17 @@ export function accentFor(key: string): string {
   return ACCENTS[hash % ACCENTS.length];
 }
 
-export function companyName(job: Pick<PublicJob, "company">, locale: Locale): string {
-  return job.company.name || (locale === "ar" ? "صاحب عمل على TalentSouq" : "TalentSouq employer");
+/**
+ * The company line. A confidential posting reads "Client of {agency}" and
+ * never names the client (same rule as the app and the job match emails).
+ */
+export function companyName(job: Pick<PublicJob, "company"> & { confidential?: boolean }, locale: Locale): string {
+  const name = job.company.name;
+  if (job.confidential) {
+    if (!name) return locale === "ar" ? "عميل سرّي" : "Confidential client";
+    return locale === "ar" ? `عميل لدى ${name}` : `Client of ${name}`;
+  }
+  return name || (locale === "ar" ? "صاحب عمل على TalentSouq" : "TalentSouq employer");
 }
 
 /** The Arabic title when the visitor reads Arabic and the employer wrote one. */

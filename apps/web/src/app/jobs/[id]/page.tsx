@@ -14,6 +14,7 @@ import type { Locale } from "@/lib/i18n";
 import { categoryLabel, employmentTypeLabel, experienceLabel, formatDate, postedLabel, salaryLabel, workModeLabel } from "@/lib/labels";
 import { jobPostingJsonLd, serializeJsonLd } from "@/lib/job-posting";
 import { getLocale, getPreferences } from "@/lib/locale";
+import { logEmailClick } from "@/lib/job-match-email";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const [{ id }, locale] = await Promise.all([params, getLocale()]);
@@ -39,10 +40,18 @@ function applyTarget(job: PublicJobDetail, signedIn: boolean): ApplyTarget {
   return { href: "/download", kind: "app" };
 }
 
-export default async function JobDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const [{ id }, { locale, theme }, user] = await Promise.all([params, getPreferences(), getSessionUser()]);
+export default async function JobDetailPage({
+  params,
+  searchParams
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ src?: string | string[]; s?: string | string[] }>;
+}) {
+  const [{ id }, query, { locale, theme }, user] = await Promise.all([params, searchParams, getPreferences(), getSessionUser()]);
   const job = await getPublicJob(id);
   if (!job) notFound();
+  // Opened from a job match email (no app installed, or on a computer).
+  if (query.src === "email") await logEmailClick(query.s, job.id);
   const arabic = locale === "ar";
 
   const title = jobTitle(job, locale);

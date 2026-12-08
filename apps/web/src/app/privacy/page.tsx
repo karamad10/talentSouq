@@ -23,7 +23,8 @@ const sections: LegalSection[] = [
     items: [
       "Provide accounts, profiles, job discovery, applications, messaging, notifications, and employer features.",
       "Authenticate users, prevent abuse, secure the service, provide support, and diagnose reliability issues.",
-      "Process employer subscriptions, maintain plan entitlements, comply with law, and enforce our Terms."
+      "Process employer subscriptions, maintain plan entitlements, comply with law, and enforce our Terms.",
+      "We send job match emails based on your profile and job preferences. You can switch them off or change how often they arrive in the app or with the unsubscribe link in any of these emails. We record whether these emails are opened and which jobs are clicked, to improve the matches."
     ]
   },
   {
@@ -60,7 +61,7 @@ export default async function PrivacyPage() {
       locale={locale}
       theme={theme}
       title={{ en: "Privacy Policy", ar: "سياسة الخصوصية" }}
-      updated="2026-08-11"
+      updated="2026-12-08"
       summary="Triovate Management Consultancies L.L.C operates the TalentSouq recruitment platform for job seekers and employers. This policy explains what data we collect, why we use it, and the choices available to you."
       sections={sections}
       related={{
