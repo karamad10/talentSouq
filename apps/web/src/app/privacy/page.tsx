@@ -29,7 +29,7 @@ const sections: LegalSection[] = [
   },
   {
     title: "When data is shared",
-    body: <p>Recruitment content is shared with other users only as the service requires—for example, an employer can see information a seeker submits with an application, and seekers can see published employer and job information. We use Supabase for authentication, database, and file storage; Stripe for payment processing; Expo for push delivery; and Sentry for crash diagnostics. We do not sell personal data or share it for third-party advertising.</p>
+    body: <p>Recruitment content is shared with other users only as the service requires—for example, an employer can see information a seeker submits with an application, and seekers can see published employer and job information. We use Supabase for authentication, database, and file storage; Resend for email; Stripe for payment processing; Expo for push delivery; and Sentry for crash diagnostics. When you use our AI features (such as CV import, CV Match, TalentAI, and job matching), the CV, profile, and job text involved is sent to Anthropic, which reads and summarises it, and to Voyage AI, which turns it into data used to match people with jobs. Both are based in the United States and process this data only to provide these features to us. We do not sell personal data or share it for third-party advertising.</p>
   },
   {
     title: "Legal bases and international transfers",
@@ -61,7 +61,7 @@ export default async function PrivacyPage() {
       locale={locale}
       theme={theme}
       title={{ en: "Privacy Policy", ar: "سياسة الخصوصية" }}
-      updated="2026-12-08"
+      updated="2026-12-16"
       summary="Triovate Management Consultancies L.L.C operates the TalentSouq recruitment platform for job seekers and employers. This policy explains what data we collect, why we use it, and the choices available to you."
       sections={sections}
       related={{
