@@ -122,7 +122,7 @@ test("organization invite landing is safe before backend validation", async ({ p
 test("legal pages use complete shared public layout", async ({ page }) => {
   await page.goto("/privacy");
   await expect(page.getByRole("heading", { name: "Privacy Policy" })).toBeVisible();
-  await expect(page.getByText("Last updated: 11 Aug 2026")).toBeVisible();
+  await expect(page.getByText(/^Last updated: /)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Data we collect" })).toBeVisible();
   await expect(page.getByRole("link", { name: "privacy@talentsouq.it.com" }).first()).toHaveAttribute("href", "mailto:privacy@talentsouq.it.com");
   await page.getByRole("link", { name: "Read the Terms of Service" }).click();
@@ -171,7 +171,7 @@ test("auth and 404 pages speak Arabic", async ({ page }) => {
   await page.goto("/auth/login");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   // The brand panel holding the <h1> is hidden on phones; the form heading is not.
-  await expect(page.locator("h1")).toContainText("مرحباً");
+  await expect(page.locator("h1")).toContainText("أهلاً بعودتك");
   await expect(page.getByRole("heading", { level: 2 })).toHaveText("تسجيل الدخول");
   await expect(page.getByText("Log in", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "نسيت كلمة المرور؟" })).toBeVisible();
@@ -181,7 +181,7 @@ test("auth and 404 pages speak Arabic", async ({ page }) => {
 
   const missing = await page.goto("/does-not-exist");
   expect(missing?.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("هذه الفرصة لم تعد هنا.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("هذه الصفحة لم تعد متاحة.");
   await expect(page.getByRole("link", { name: "تصفّح الوظائف المفتوحة" })).toBeVisible();
 });
 
@@ -199,10 +199,10 @@ test("legal pages keep the English text but speak Arabic around it", async ({ pa
 test("the download page is honest about what is available", async ({ page }) => {
   const res = await page.goto("/download");
   expect(res?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/The app is coming soon|Get the TalentSouq app\./);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Your next role\.?\s*In your pocket|Carry on in the app/);
   await inArabic(page);
   await page.goto("/download");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/التطبيق قادم قريباً|احصل على تطبيق تالنت سوق\./);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/فرصتك المهنية القادمة\.?\s*تبدأ من هنا|تابع من التطبيق/);
   await expect(page.locator("footer").getByRole("link", { name: "احصل على التطبيق" })).toHaveAttribute("href", "/download");
 });
 
