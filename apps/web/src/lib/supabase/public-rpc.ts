@@ -7,9 +7,10 @@ import { getSupabaseEnv } from "@/lib/supabase/env";
  * A public page must always render: with no env, an unreachable database, a
  * missing function (before the migration reaches production) or any non-200,
  * this resolves to `null` and the page shows its honest empty state — never a
- * 500 and never demo data. Responses are cached for five minutes.
+ * 500 and never demo data. Responses are cached for five minutes unless
+ * `revalidate` (seconds) says otherwise.
  */
-export async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T | null> {
+export async function rpc<T>(name: string, args: Record<string, unknown>, revalidate = 300): Promise<T | null> {
   const env = getSupabaseEnv();
   if (!env) return null;
   try {
@@ -21,7 +22,7 @@ export async function rpc<T>(name: string, args: Record<string, unknown>): Promi
         "Content-Type": "application/json"
       },
       body: JSON.stringify(args),
-      next: { revalidate: 300 }
+      next: { revalidate }
     });
     if (!res.ok) return null;
     return (await res.json()) as T | null;
