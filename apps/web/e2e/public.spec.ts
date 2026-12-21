@@ -203,7 +203,7 @@ test("the download page is honest about what is available", async ({ page }) => 
   await inArabic(page);
   await page.goto("/download");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/فرصتك المهنية القادمة\.?\s*تبدأ من هنا|تابع من التطبيق/);
-  await expect(page.locator("footer").getByRole("link", { name: "احصل على التطبيق" })).toHaveAttribute("href", "/download");
+  await expect(page.locator("footer").getByRole("link", { name: "حمّل التطبيق" })).toHaveAttribute("href", "/download");
 });
 
 // Report RPT-2026-014 §6: English UI words inside the Arabic site. Brand names,
