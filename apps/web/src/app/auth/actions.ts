@@ -112,7 +112,7 @@ export async function signUpWithPassword(formData: FormData) {
   // An address that already has an account comes back without identities: not a new sign-up.
   if (data.user?.identities?.length) await markSignUp(role);
 
-  redirectTo(authRedirectPath({ message: "Check your email to confirm your TalentSouq account.", next }));
+  redirectTo(authRedirectPath({ message: "Check your email to confirm your TalentSouq account. Look in your spam folder too.", next }));
 }
 
 export async function signInWithOAuth(formData: FormData) {
@@ -168,7 +168,7 @@ export async function requestPasswordReset(formData: FormData) {
     redirectTo(authPath("/auth/forgot-password", { error: error.message }));
   }
 
-  redirectTo(authPath("/auth/forgot-password", { message: "Check your email for a password reset link." }));
+  redirectTo(authPath("/auth/forgot-password", { message: "Check your email for a password reset link. Look in your spam folder too." }));
 }
 
 export async function updatePassword(formData: FormData) {
