@@ -44,6 +44,7 @@
     "eslint-config-next": "16.4.6",
     "jsdom": "26.1.0",
     "typescript": "5.9.2",
+    "vite": "7.3.8",
     "vitest": "4.1.11"
   }
 }
