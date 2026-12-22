@@ -4,6 +4,7 @@ import { authRedirectPath } from "@/lib/auth/redirects";
 import { canonicalRedirect } from "@/lib/auth/web-origin";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { webWorkspaceOpen } from "@/lib/workspace-flag";
+import { hasSitePassword, isPublicPath, NOINDEX, sitePassword } from "@/lib/site-gate";
 
 const protectedPrefixes = ["/seeker", "/employer"];
 
@@ -13,6 +14,24 @@ export async function proxy(request: NextRequest) {
   // login begun on www. or *.vercel.app failed with "code verifier not found".
   const canonical = canonicalRedirect(request.nextUrl, process.env.VERCEL_ENV);
   if (canonical) return NextResponse.redirect(canonical, 308);
+
+  // Pre-launch: the whole site sits behind a password unless the path is one the
+  // stores, emails or the app need (see lib/site-gate.ts).
+  const gatePassword = sitePassword();
+  if (
+    gatePassword &&
+    !isPublicPath(request.nextUrl.pathname) &&
+    !hasSitePassword(request.headers.get("authorization"), gatePassword)
+  ) {
+    return new NextResponse("This site is not open yet.", {
+      status: 401,
+      headers: {
+        "WWW-Authenticate": 'Basic realm="TalentSouq (pre-launch)", charset="UTF-8"',
+        "X-Robots-Tag": NOINDEX,
+        "Cache-Control": "no-store"
+      }
+    });
+  }
 
   const env = getSupabaseEnv();
   let response = NextResponse.next({ request });

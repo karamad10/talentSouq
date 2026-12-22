@@ -74,3 +74,56 @@ describe("canonical host in production", () => {
     expect((await proxy(new NextRequest("https://talent-souq-abc.vercel.app/jobs"))).status).not.toBe(308);
   });
 });
+
+describe("pre-launch password gate", () => {
+  beforeEach(() => {
+    for (const key of KEYS) vi.stubEnv(key, "");
+    vi.stubEnv("SITE_PASSWORD", "s3cret");
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  const basic = (user: string, pass: string) => `Basic ${btoa(`${user}:${pass}`)}`;
+
+  it("asks for the password on ordinary pages", async () => {
+    for (const path of ["/", "/jobs", "/jobs/123", "/careers/acme", "/auth/login", "/download"]) {
+      const res = await proxy(new NextRequest(`https://talentsouq.it.com${path}`));
+      expect(res.status, path).toBe(401);
+      expect(res.headers.get("www-authenticate")).toContain("Basic");
+      expect(res.headers.get("x-robots-tag")).toContain("noindex");
+    }
+  });
+
+  it("rejects a wrong password", async () => {
+    const res = await proxy(new NextRequest("https://talentsouq.it.com/", { headers: { authorization: basic("x", "nope") } }));
+    expect(res.status).toBe(401);
+  });
+
+  it("lets the right password in, whatever the user name", async () => {
+    const res = await proxy(new NextRequest("https://talentsouq.it.com/jobs", { headers: { authorization: basic("anyone", "s3cret") } }));
+    expect(res.status).not.toBe(401);
+  });
+
+  it("keeps store, email and app paths public", async () => {
+    for (const path of [
+      "/privacy", "/terms", "/support", "/delete-account", "/email/preferences",
+      "/auth/callback", "/auth/reset-password", "/invite/abc", "/billing/return",
+      "/android", "/api/auth/health", "/.well-known/assetlinks.json", "/brand/email-logo.png", "/badges/app-store.png"
+    ]) {
+      const res = await proxy(new NextRequest(`https://talentsouq.it.com${path}`));
+      expect(res.status, path).not.toBe(401);
+    }
+  });
+
+  it("does not treat look-alike paths as public", async () => {
+    for (const path of ["/privacy-x", "/androidfoo", "/supporting"]) {
+      const res = await proxy(new NextRequest(`https://talentsouq.it.com${path}`));
+      expect(res.status, path).toBe(401);
+    }
+  });
+
+  it("is off when SITE_PASSWORD is empty", async () => {
+    vi.stubEnv("SITE_PASSWORD", "");
+    const res = await proxy(new NextRequest("https://talentsouq.it.com/"));
+    expect(res.status).not.toBe(401);
+  });
+});
