@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { authRedirectPath, safeRelativePath } from "@/lib/auth/redirects";
 import { configuredWebOrigin, resolveWebOrigin } from "@/lib/auth/web-origin";
+import { markSignUp } from "@/lib/analytics/mark-sign-up";
 import { createClient } from "@/lib/supabase/server";
 import { requestedProvider } from "@/lib/auth/providers";
 
@@ -95,7 +96,7 @@ export async function signUpWithPassword(formData: FormData) {
   }
 
   const origin = await getWebOrigin();
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
@@ -107,6 +108,9 @@ export async function signUpWithPassword(formData: FormData) {
   if (error) {
     redirectTo(failurePath("signup", formData, error.message));
   }
+
+  // An address that already has an account comes back without identities: not a new sign-up.
+  if (data.user?.identities?.length) await markSignUp(role);
 
   redirectTo(authRedirectPath({ message: "Check your email to confirm your TalentSouq account.", next }));
 }

@@ -4,6 +4,10 @@ import { BRAND } from "@/lib/brand";
 import { AppInteractionLayer } from "@/components/app-interaction-layer";
 import { AppBanner } from "@/components/public/app-banner";
 import { MaintenanceBanner } from "@/components/public/maintenance-banner";
+import { ConsentManager } from "@/components/consent/consent-manager";
+import { trackingConfigured, trackingIds } from "@/lib/analytics/config";
+import { CONSENT_COOKIE, parseConsent } from "@/lib/analytics/consent";
+import { cookies } from "next/headers";
 import "./globals.css";
 import { getPreferences } from "@/lib/locale";
 
@@ -48,11 +52,14 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const { locale, theme } = await getPreferences();
+  // Off (no banner, no requests) until a tracking ID is set: lib/analytics/config.ts.
+  const ids = trackingIds();
+  const consent = trackingConfigured(ids) ? parseConsent((await cookies()).get(CONSENT_COOKIE)?.value) : null;
 
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-theme={theme} data-scroll-behavior="smooth" className={`${inter.variable} ${bricolage.variable} ${arabic.variable}`}>
       {/* Browser extensions such as Grammarly add data-* attributes to body before hydration. */}
-      <body suppressHydrationWarning><MaintenanceBanner locale={locale} /><AppInteractionLayer />{children}<AppBanner /></body>
+      <body suppressHydrationWarning><MaintenanceBanner locale={locale} /><AppInteractionLayer />{children}<AppBanner />{trackingConfigured(ids) ? <ConsentManager ids={ids} initial={consent} locale={locale} /> : null}</body>
     </html>
   );
 }
