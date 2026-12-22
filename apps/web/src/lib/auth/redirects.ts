@@ -4,8 +4,12 @@ export function safeRelativePath(value: FormDataEntryValue | string | null | und
   }
 
   try {
-    const parsed = new URL(value, "https://talentsouq.it.com");
-    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    const home = "https://talentsouq.it.com";
+    const parsed = new URL(value, home);
+    const path = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    // Parsing tidies the path, and "/.//evil.com" tidies into "//evil.com",
+    // which a browser reads as another site. So check the result, not the input.
+    return parsed.origin === home && !path.startsWith("//") ? path : fallback;
   } catch {
     return fallback;
   }
