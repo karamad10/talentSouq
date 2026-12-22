@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { authRedirectPath, safeRelativePath } from "@/lib/auth/redirects";
+import { isNewSocialAccount } from "@/lib/analytics/events";
+import { markSignUp } from "@/lib/analytics/mark-sign-up";
 import { createClient } from "@/lib/supabase/server";
 
 const SIGN_IN_EXPIRED = "That sign-in didn't finish. Please try again.";
@@ -27,11 +29,13 @@ export async function GET(request: NextRequest) {
 
   try {
     const supabase = await createClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (error) {
       return NextResponse.redirect(new URL(authRedirectPath({ error: friendlyAuthError(error.message), next }), request.url));
     }
+
+    if (isNewSocialAccount(data.user)) await markSignUp("unknown");
   } catch {
     return NextResponse.redirect(new URL(authRedirectPath({ error: "Supabase is not configured for this environment yet.", next }), request.url));
   }

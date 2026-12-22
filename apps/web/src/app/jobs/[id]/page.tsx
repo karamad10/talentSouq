@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PublicHeader } from "@/components/public-header";
 import { CompanyAvatar, PublicJobCard, companyName, jobTitle } from "@/components/public/job-card";
+import { TrackApply } from "@/components/consent/track-event";
 import { Container, CtaBand, PublicFooter } from "@/components/public/public-shell";
 import { VerifiedBadge } from "@/components/public/verified-badge";
 import { getPublicJob, listPublicJobs, type PublicJobDetail } from "@/data/public-jobs";
@@ -176,7 +177,7 @@ export default async function JobDetailPage({
                       ? "قدّم عبر تطبيق TalentSouq بملفك وسيرتك الذاتية، وتابع طلبك خطوة بخطوة."
                       : "Apply in the TalentSouq app with your profile and CV, and follow your application step by step."}
               </p>
-              <ApplyButton target={apply} locale={locale} />
+              <TrackApply method={apply.kind}><ApplyButton target={apply} locale={locale} /></TrackApply>
               {apply.kind === "signup" ? (
                 <p className="m-0 mt-3 text-center text-[13px] text-ts-muted">
                   {arabic ? "لديك حساب؟ " : "Already have an account? "}

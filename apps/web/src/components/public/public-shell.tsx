@@ -7,6 +7,8 @@ import type { Locale } from "@/lib/i18n";
 import { dictionary } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { BRAND } from "@/lib/brand";
+import { CookieSettingsButton } from "@/components/consent/cookie-settings-button";
+import { trackingConfigured, trackingIds } from "@/lib/analytics/config";
 import { StoreBadges } from "@/components/public/store-badges";
 
 /** Eyebrow → title → optional body, the standard opening of every public section. */
@@ -227,6 +229,11 @@ export function PublicFooter({ locale }: { locale: Locale }) {
                 {link.label}
               </Link>
             ))}
+            {column.title === copy.footer.legal && trackingConfigured(trackingIds()) ? (
+              <CookieSettingsButton className="tap-target cursor-pointer border-0 bg-transparent p-0 text-start text-sm text-ts-on-strong/75 transition-colors hover:text-ts-on-strong">
+                {locale === "ar" ? "إعدادات ملفات تعريف الارتباط" : "Cookie settings"}
+              </CookieSettingsButton>
+            ) : null}
           </div>
         ))}
       </Container>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { PublicHeader } from "@/components/public-header";
 import { Container, PublicFooter } from "@/components/public/public-shell";
+import { TrackOnce } from "@/components/consent/track-event";
 import { getSessionUser } from "@/lib/auth/session";
 import { BillingReturnRedirect } from "./billing-return-redirect";
 import { getPreferences } from "@/lib/locale";
@@ -64,6 +65,7 @@ export default async function BillingReturnPage({
             </h1>
             <p className="m-0 mt-3 text-[16px] leading-relaxed text-ts-muted">{body}</p>
 
+            {resolved.status === "success" ? <TrackOnce name="subscription_started" /> : null}
             <BillingReturnRedirect deepLink={deepLink} />
 
             <a

@@ -13,7 +13,8 @@ export function Dialog({
   description,
   trigger,
   children,
-  className
+  className,
+  closeLabel = "Close dialog"
 }: {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -22,6 +23,7 @@ export function Dialog({
   trigger?: ReactNode;
   children: ReactNode;
   className?: string;
+  closeLabel?: string;
 }) {
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
@@ -43,7 +45,7 @@ export function Dialog({
               ) : null}
             </div>
             <RadixDialog.Close
-              aria-label="Close dialog"
+              aria-label={closeLabel}
               className="inline-flex size-10 shrink-0 items-center justify-center rounded-ts-md text-ts-muted transition-colors hover:bg-ts-surface-2 hover:text-ts-ink"
             >
               <X size={18} aria-hidden="true" />
