@@ -115,6 +115,8 @@ test("security headers are on every response", async ({ request }) => {
     expect(h["x-frame-options"], path).toBe("DENY");
     expect(h["referrer-policy"], path).toBe("strict-origin-when-cross-origin");
     expect(h["permissions-policy"], path).toContain("camera=()");
+    expect(h["content-security-policy"], path).toMatch(/script-src 'self' [^;]*; object-src 'none'; base-uri 'self'; frame-ancestors 'none'/);
+    expect(h["content-security-policy"], path).not.toContain("unsafe-eval");
     expect(h["x-powered-by"], path).toBeUndefined();
   }
 });

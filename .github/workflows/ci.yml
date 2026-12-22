@@ -4,6 +4,7 @@ name: CI
 # Playwright suite against a production build. Free for public repositories.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
 
@@ -12,6 +13,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  tests-included:
+    # House rule: a pull request that changes code also changes a test.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/tests-included.test.mjs
+      - run: node scripts/tests-included.mjs "origin/${{ github.base_ref }}"
+
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 25
