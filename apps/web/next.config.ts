@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withSentryConfig } from "@sentry/nextjs/config";
 
 // Pre-launch: while SITE_PASSWORD is set, every response says "don't index".
 const preLaunch = Boolean(process.env.SITE_PASSWORD?.trim());
@@ -45,4 +46,17 @@ const nextConfig: NextConfig = {
   }
 };
 
-export default nextConfig;
+// Uploads source maps so error reports show our code instead of minified code.
+// Only where SENTRY_AUTH_TOKEN is set (Vercel, Production). The browser's maps are
+// always deleted from the build: the site must not serve them.
+export default withSentryConfig(nextConfig, {
+  org: "talentsouq",
+  project: "website",
+  sentryUrl: "https://de.sentry.io/",
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  silent: !process.env.CI,
+  telemetry: false,
+  sourcemaps: { upload: Boolean(process.env.SENTRY_AUTH_TOKEN), delete: true },
+  // A failed upload makes reports harder to read. It must not stop a deploy.
+  errorHandler: (error: Error) => console.warn("Source maps not uploaded to Sentry:", error.message)
+});

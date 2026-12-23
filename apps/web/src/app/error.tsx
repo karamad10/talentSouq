@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { reportError } from "@/lib/report-error";
 
 const COPY = {
   en: {
@@ -21,7 +22,8 @@ const COPY = {
 // boundary reads it back rather than the cookie.
 const readLang = () => (document.documentElement.lang === "ar" ? "ar" : "en");
 
-export default function RootError({ reset }: { reset: () => void }) {
+export default function RootError({ error, reset }: { error: unknown; reset: () => void }) {
+  useEffect(() => reportError(error), [error]);
   const locale = useSyncExternalStore(() => () => {}, readLang, () => "en" as const);
   const copy = COPY[locale];
   return (
