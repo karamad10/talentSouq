@@ -28,7 +28,7 @@ export function EmployerSpotlight() {
         <div className="mt-5 flex flex-wrap items-center gap-2.5">
           <Link
             href={lead.href}
-            className="inline-flex h-11 items-center gap-2 rounded-ts-md bg-ts-primary-deep px-5 text-sm font-bold text-white transition-opacity hover:opacity-90"
+            className="inline-flex h-11 items-center gap-2 rounded-ts-md bg-ts-primary-deep px-5 text-sm font-bold text-ts-on-primary transition-opacity hover:opacity-90"
           >
             Review applicants <ArrowUpRight size={15} aria-hidden="true" className="rtl:-scale-x-100" />
           </Link>

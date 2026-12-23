@@ -45,7 +45,7 @@ export function NotificationBell({ href, total, storageKey }: { href: Route; tot
       {showBadge ? (
         <span
           aria-hidden="true"
-          className="absolute end-1 top-1 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-ts-danger px-1 text-[10px] leading-none font-bold text-white"
+          className="absolute end-1 top-1 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-ts-danger px-1 text-[10px] leading-none font-bold text-ts-surface"
         >
           {unseen}
         </span>

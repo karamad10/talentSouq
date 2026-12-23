@@ -15,7 +15,12 @@ export default defineConfig({
   use: { baseURL, trace: "on-first-retry" },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile-chrome", use: { ...devices["Pixel 7"] } }
+    { name: "mobile-chrome", use: { ...devices["Pixel 7"] } },
+    // Edge is Chromium. These two are the engines behind Safari and Firefox;
+    // the accessibility rules don't differ per browser, so they run once.
+    { name: "firefox", use: { ...devices["Desktop Firefox"] }, testIgnore: /accessibility/ },
+    { name: "safari", use: { ...devices["Desktop Safari"] }, testIgnore: /accessibility/ },
+    { name: "iphone", use: { ...devices["iPhone 15"] }, testIgnore: /accessibility/ }
   ],
   // Started in order: the first builds, the second reuses that build.
   webServer: [

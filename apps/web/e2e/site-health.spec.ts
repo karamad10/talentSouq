@@ -28,6 +28,8 @@ function watchErrors(page: Page) {
   const problems: string[] = [];
   page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
   page.on("console", (m) => {
+    // Firefox reports a Cloudflare cookie it refuses on images from our storage. Harmless.
+    if (m.text().includes("__cf_bm")) return;
     if (m.type() === "error") problems.push(`console: ${m.text()}`);
   });
   return problems;

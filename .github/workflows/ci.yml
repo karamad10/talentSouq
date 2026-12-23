@@ -32,7 +32,7 @@ jobs:
 
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       # Public values (they ship in the site's JavaScript). The tests are
       # data-agnostic and only read through the public, anon-callable functions.
@@ -49,8 +49,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm test
-      - name: Install Playwright browser
-        run: pnpm --filter @talentsouq/web exec playwright install --with-deps chromium
+      - name: Install Playwright browsers
+        run: pnpm --filter @talentsouq/web exec playwright install --with-deps chromium firefox webkit
       - name: Playwright
         run: pnpm e2e
         env:

@@ -83,7 +83,7 @@ test("seeker workspace navigation opens focused sections", async ({ page }) => {
 test("employer workspace is separate and route based", async ({ page }) => {
   await page.goto("/employer");
   await expect(page.getByRole("heading", { name: "Hiring overview" })).toBeVisible();
-  await expect(page.getByRole("banner").getByText("Nexa Commerce")).toBeVisible();
+  await expect(page.getByRole("banner").getByRole("button", { name: "Nexa Commerce" })).toBeVisible();
   await (await openWorkspaceNav(page, "ATS pipeline")).click();
   await expect(page).toHaveURL(/\/employer\/pipeline$/);
   await expect(page.getByRole("heading", { name: "ATS pipeline" })).toBeVisible();
