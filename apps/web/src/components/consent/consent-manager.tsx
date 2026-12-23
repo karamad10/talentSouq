@@ -10,6 +10,7 @@ import type { TrackingIds } from "@/lib/analytics/config";
 import { ACCEPTED, CONSENT_COOKIE, CONSENT_MAX_AGE, REFUSED, serializeConsent, type Consent } from "@/lib/analytics/consent";
 import { SIGN_UP_COOKIE, signUpEvent } from "@/lib/analytics/events";
 import { isTrackedPath } from "@/lib/analytics/privacy";
+import { rememberCookies } from "@/lib/remember-cookies";
 import type { Locale } from "@/lib/i18n";
 import { COOKIE_SETTINGS_EVENT } from "./cookie-settings-button";
 
@@ -55,9 +56,12 @@ const showsBanner = (pathname: string) => isTrackedPath(pathname) && !pathname.s
  * The cookie banner, its settings window and the page-view tracking behind
  * them. Rendered only when a tracking ID is configured.
  */
-export function ConsentManager({ ids, initial, locale }: { ids: TrackingIds; initial: Consent | null; locale: Locale }) {
+export function ConsentManager({ ids: initialIds, initial, locale }: { ids: TrackingIds; initial: Consent | null; locale: Locale }) {
   const pathname = usePathname();
   const copy = COPY[locale];
+  // Kept from the first render: every server refresh (a language switch) sends an equal but
+  // new object, which would count the same page again.
+  const [ids] = useState(initialIds);
   const [consent, setConsent] = useState(initial);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<Consent>(initial ?? REFUSED);
@@ -76,15 +80,17 @@ export function ConsentManager({ ids, initial, locale }: { ids: TrackingIds; ini
     return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, show);
   }, [consent]);
 
-  function save(next: Consent) {
+  async function save(next: Consent) {
     const secure = window.location.protocol === "https:" ? "; secure" : "";
     document.cookie = `${CONSENT_COOKIE}=${serializeConsent(next)}; path=/; max-age=${CONSENT_MAX_AGE}; samesite=lax${secure}`;
+    const remembered = rememberCookies();
     const withdrew = (consent?.analytics && !next.analytics) || (consent?.marketing && !next.marketing);
     setOpen(false);
     setConsent(next);
     if (withdrew) {
       applyConsent(ids, next);
       if (!next.analytics) clearTrackerCookies();
+      await remembered;
       // A script that is already running can only be removed by a fresh page.
       window.location.reload();
     }

@@ -30,7 +30,7 @@ const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.kareha
 export default async function BillingReturnPage({
   searchParams
 }: {
-  searchParams: Promise<{ status?: string }>;
+  searchParams: Promise<{ status?: string; kind?: string }>;
 }) {
   const [resolved, { locale }, user] = await Promise.all([searchParams, getPreferences(), getSessionUser()]);
   const arabic = locale === "ar";
@@ -65,7 +65,8 @@ export default async function BillingReturnPage({
             </h1>
             <p className="m-0 mt-3 text-[16px] leading-relaxed text-ts-muted">{body}</p>
 
-            {resolved.status === "success" ? <TrackOnce name="subscription_started" /> : null}
+            {/* A top-up returns here too, and is not a new subscription. */}
+            {resolved.status === "success" && resolved.kind === "subscription" ? <TrackOnce name="subscription_started" /> : null}
             <BillingReturnRedirect deepLink={deepLink} />
 
             <a

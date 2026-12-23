@@ -4,6 +4,7 @@ import { Languages, Moon, Sun } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
+import { rememberCookies } from "@/lib/remember-cookies";
 import { cn } from "@/lib/cn";
 
 /** Fired on window once the page shows the new language; client-only copy (e.g. the app banner) listens. */
@@ -37,6 +38,7 @@ export function Preferences({ initialLocale, initialTheme, className }: { initia
     if (settle.current) return;
     const next: Locale = locale === "en" ? "ar" : "en";
     document.cookie = `ts-locale=${next}; path=/; max-age=31536000; samesite=lax`;
+    void rememberCookies();
 
     const swap = () =>
       new Promise<void>((resolve) => {
@@ -67,6 +69,7 @@ export function Preferences({ initialLocale, initialTheme, className }: { initia
   function toggleTheme() {
     const next = theme === "light" ? "dark" : "light";
     document.cookie = `ts-theme=${next}; path=/; max-age=31536000; samesite=lax`;
+    void rememberCookies();
     document.documentElement.dataset.theme = next;
     setTheme(next);
   }
@@ -96,6 +99,7 @@ export function ThemeToggle() {
   function toggleTheme() {
     const next = theme === "light" ? "dark" : "light";
     document.cookie = `ts-theme=${next}; path=/; max-age=31536000; samesite=lax`;
+    void rememberCookies();
     document.documentElement.dataset.theme = next;
     setTheme(next);
   }

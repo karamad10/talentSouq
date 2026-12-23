@@ -22,6 +22,13 @@ export function isTest(path) {
   return /\.(test|spec)\.(ts|tsx|js|mjs)$/.test(path) || /^apps\/[^/]+\/e2e\//.test(path);
 }
 
+/** Changed paths from `git diff --name-status --no-renames`. A deleted test doesn't count as a test. */
+export function changedFiles(nameStatus) {
+  return nameStatus.split("\n").filter(Boolean).map((line) => line.split("\t"))
+    .filter(([status, path]) => !(status === "D" && isTest(path)))
+    .map(([, path]) => path);
+}
+
 /** null when fine, otherwise the message to print. */
 export function verdict(files, labels = []) {
   if (labels.includes("no-tests-needed")) return null;
@@ -40,8 +47,7 @@ export function verdict(files, labels = []) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const base = process.argv[2] ?? "origin/main";
-  const files = execFileSync("git", ["diff", "--name-only", `${base}...HEAD`], { encoding: "utf8" })
-    .split("\n").filter(Boolean);
+  const files = changedFiles(execFileSync("git", ["diff", "--name-status", "--no-renames", `${base}...HEAD`], { encoding: "utf8" }));
   const labels = (process.env.PR_LABELS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   const msg = verdict(files, labels);
   if (msg) { console.error(msg); process.exit(1); }

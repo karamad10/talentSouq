@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { signOut } from "@/app/auth/actions";
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from "@/components/ui/menu";
 import type { WorkspaceIdentity } from "@/components/shell/nav-config";
+import { rememberCookies } from "@/lib/remember-cookies";
 
 export function WorkspaceChip({ identity }: { identity: WorkspaceIdentity }) {
   const signOutForm = useRef<HTMLFormElement>(null);
@@ -14,6 +15,7 @@ export function WorkspaceChip({ identity }: { identity: WorkspaceIdentity }) {
   function toggleTheme() {
     const next = (document.documentElement.dataset.theme === "dark" ? "light" : "dark") as "light" | "dark";
     document.cookie = `ts-theme=${next}; path=/; max-age=31536000; samesite=lax`;
+    void rememberCookies();
     document.documentElement.dataset.theme = next;
     setTheme(next);
   }
