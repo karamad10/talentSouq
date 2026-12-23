@@ -129,6 +129,8 @@ test("a finished sign-up and a started subscription are each counted once", asyn
 
   await page.goto("/billing/return?status=success");
   await expect.poll(() => count("Subscribe")).toBe(1);
+  // Firefox refuses a second goto to the same address while the first is still settling.
+  await page.waitForLoadState("networkidle");
   await page.goto("/billing/return?status=success");
   await page.goto("/billing/return?status=cancel");
   await page.waitForLoadState("networkidle");

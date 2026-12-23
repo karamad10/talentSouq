@@ -55,10 +55,10 @@ export function AppBar({ active }: { active: WorkspaceRole }) {
           <MessagesBell href={unread.messagesHref} total={unread.messages} storageKey={messagesSeenStorageKey(active)} />
           <Link
             href={identity.href}
-            aria-label={`${identity.name} — ${identity.eyebrow}`}
             className="ms-1.5 hidden size-10 place-items-center rounded-ts-md bg-ts-primary text-xs font-semibold text-ts-on-primary transition-opacity hover:opacity-90 min-[981px]:grid"
           >
             <span aria-hidden="true">{identity.initials}</span>
+            <span className="sr-only">{`${identity.name} — ${identity.eyebrow}`}</span>
           </Link>
         </div>
       </div>

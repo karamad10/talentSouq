@@ -159,7 +159,6 @@ export function WorkspaceNav({ active }: { active: WorkspaceRole }) {
                   key={item.href}
                   href={item.href}
                   aria-current={current ? "page" : undefined}
-                  aria-label={item.short ? item.label : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
                     // Phone tab: an equal share of the bar, icon over caption.
@@ -192,20 +191,23 @@ export function WorkspaceNav({ active }: { active: WorkspaceRole }) {
                     {typeof count === "number" && count > 0 ? (
                       <span
                         aria-hidden="true"
-                        className="absolute -end-2 -top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-ts-danger px-1 text-[10px] leading-none font-bold text-white min-[981px]:hidden group-data-[open=true]/nav:hidden"
+                        className="absolute -end-2 -top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-ts-danger px-1 text-[10px] leading-none font-bold text-ts-surface min-[981px]:hidden group-data-[open=true]/nav:hidden"
                       >
                         {count}
                       </span>
                     ) : null}
                   </span>
-                  {/* The tab caption is `aria-hidden` and the link carries the
-                      full label instead, so the name does not change with the
-                      viewport — and an item with no short form renders one span
-                      only, keeping its count part of the announced name. */}
+                  {/* The tab caption is `aria-hidden` and the full label is read
+                      out in its place, so the name does not change with the
+                      viewport. Text rather than an aria-label on the link: that
+                      would silence the count. */}
                   {item.short ? (
-                    <span aria-hidden="true" className="max-w-full truncate min-[981px]:hidden group-data-[open=true]/nav:hidden">
-                      {item.short}
-                    </span>
+                    <>
+                      <span aria-hidden="true" className="max-w-full truncate min-[981px]:hidden group-data-[open=true]/nav:hidden">
+                        {item.short}
+                      </span>
+                      <span className="sr-only min-[981px]:hidden group-data-[open=true]/nav:hidden">{item.label}</span>
+                    </>
                   ) : null}
                   <span
                     className={cn(

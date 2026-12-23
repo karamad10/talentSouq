@@ -72,7 +72,7 @@ export function CompanionRun({
             type="button"
             onClick={run}
             aria-busy={state === "running"}
-            className="inline-flex h-12 items-center gap-2 rounded-ts-md bg-ts-primary-deep px-6 text-[15px] font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-70"
+            className="inline-flex h-12 items-center gap-2 rounded-ts-md bg-ts-primary-deep px-6 text-[15px] font-bold text-ts-on-primary transition-opacity hover:opacity-90 disabled:opacity-70"
             disabled={state === "running"}
           >
             {state === "running" ? (

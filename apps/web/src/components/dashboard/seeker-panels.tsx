@@ -57,7 +57,7 @@ export function PrioritySpotlight() {
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <Link
             href="/seeker/offers"
-            className="inline-flex h-12 items-center gap-2 rounded-ts-md bg-ts-primary-deep px-6 text-[15px] font-bold text-white transition-opacity hover:opacity-90"
+            className="inline-flex h-12 items-center gap-2 rounded-ts-md bg-ts-primary-deep px-6 text-[15px] font-bold text-ts-on-primary transition-opacity hover:opacity-90"
           >
             Review invitation <ArrowUpRight size={17} aria-hidden="true" className="rtl:-scale-x-100" />
           </Link>
