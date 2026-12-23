@@ -118,6 +118,12 @@ test("a finished sign-up and a started subscription are each counted once", asyn
     { name: "ts-consent", value: "v1.a1.m1", url: CONSENT_BASE_URL },
     { name: "ts-signed-up", value: "employer", url: CONSENT_BASE_URL }
   ]);
+  // The return page opens the app (talentsouq://) after 600 ms. There is no app
+  // here, and WebKit then sometimes never finishes loading, so skip that one timer.
+  await page.addInitScript(() => {
+    const original = window.setTimeout;
+    window.setTimeout = ((run: TimerHandler, ms?: number, ...rest: unknown[]) => (ms === 600 ? 0 : original(run, ms, ...rest))) as typeof window.setTimeout;
+  });
   const sent = await catchTrackers(page);
   const count = (event: string) => sent.filter((url) => url.includes(`ev=${event}&`)).length;
   await page.goto("/auth/login");
