@@ -127,14 +127,35 @@ test("a finished sign-up and a started subscription are each counted once", asyn
   await page.waitForLoadState("networkidle");
   expect(count("CompleteRegistration")).toBe(1);
 
+  // A top-up comes back without the subscription mark.
   await page.goto("/billing/return?status=success");
+  await page.waitForLoadState("networkidle");
+  expect(count("Subscribe")).toBe(0);
+  await page.goto("/billing/return?status=success&kind=subscription");
   await expect.poll(() => count("Subscribe")).toBe(1);
   // Firefox refuses a second goto to the same address while the first is still settling.
   await page.waitForLoadState("networkidle");
-  await page.goto("/billing/return?status=success");
+  await page.goto("/billing/return?status=success&kind=subscription");
   await page.goto("/billing/return?status=cancel");
   await page.waitForLoadState("networkidle");
   expect(count("Subscribe")).toBe(1);
+});
+
+test("the choice is saved by the server too, and a language switch isn't a second visit", async ({ page }) => {
+  await page.context().addCookies([{ name: "ts-locale", value: "en", url: CONSENT_BASE_URL }]);
+  const sent = await catchTrackers(page);
+  const views = () => sent.filter((url) => url.includes("ev=PageView&")).length;
+  await page.goto("/jobs");
+  const saved = page.waitForResponse((r) => r.url().endsWith("/api/remember"));
+  await page.getByRole("button", { name: "Accept all" }).click();
+  expect((await (await saved).allHeaders())["set-cookie"]).toContain("ts-consent=v1.a1.m1");
+  await expect.poll(views).toBe(1);
+
+  if ((page.viewportSize()?.width ?? 0) < 560) await page.locator('summary[aria-label="Open menu"]').click();
+  await page.getByRole("button", { name: "العربية" }).first().click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  await page.waitForLoadState("networkidle");
+  expect(views()).toBe(1);
 });
 
 test("the banner speaks Arabic, right to left, and stays off private pages", async ({ page }) => {

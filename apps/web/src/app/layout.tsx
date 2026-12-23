@@ -8,6 +8,7 @@ import { ConsentManager } from "@/components/consent/consent-manager";
 import { trackingConfigured, trackingIds } from "@/lib/analytics/config";
 import { CONSENT_COOKIE, parseConsent } from "@/lib/analytics/consent";
 import { cookies } from "next/headers";
+import { Suspense } from "react";
 import "./globals.css";
 import { getPreferences } from "@/lib/locale";
 
@@ -59,7 +60,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-theme={theme} data-scroll-behavior="smooth" className={`${inter.variable} ${bricolage.variable} ${arabic.variable}`}>
       {/* Browser extensions such as Grammarly add data-* attributes to body before hydration. */}
-      <body suppressHydrationWarning><MaintenanceBanner locale={locale} /><AppInteractionLayer />{children}<AppBanner />{trackingConfigured(ids) ? <ConsentManager ids={ids} initial={consent} locale={locale} /> : null}</body>
+      <body suppressHydrationWarning><Suspense fallback={null}><MaintenanceBanner locale={locale} /></Suspense><AppInteractionLayer />{children}<AppBanner />{trackingConfigured(ids) ? <ConsentManager ids={ids} initial={consent} locale={locale} /> : null}</body>
     </html>
   );
 }

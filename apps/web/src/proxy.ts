@@ -23,10 +23,14 @@ export async function proxy(request: NextRequest) {
     !isPublicPath(request.nextUrl.pathname) &&
     !hasSitePassword(request.headers.get("authorization"), gatePassword)
   ) {
+    // Public pages preload the links on them. Asking for the password on those
+    // background requests opens the browser's sign-in box over the public page.
+    // Our monitors send no sec-fetch-dest and rely on the prompt.
+    const inBackground = request.headers.get("sec-fetch-dest") === "empty";
     return new NextResponse("This site is not open yet.", {
       status: 401,
       headers: {
-        "WWW-Authenticate": 'Basic realm="TalentSouq (pre-launch)", charset="UTF-8"',
+        ...(inBackground ? {} : { "WWW-Authenticate": 'Basic realm="TalentSouq (pre-launch)", charset="UTF-8"' }),
         "X-Robots-Tag": NOINDEX,
         "Cache-Control": "no-store"
       }
@@ -97,5 +101,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|images|robots.txt|sitemap.xml).*)"]
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|images|robots.txt).*)"]
 };

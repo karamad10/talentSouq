@@ -24,3 +24,13 @@ export function authRedirectPath(params: { mode?: "signup"; next?: string; error
   const text = query.toString();
   return `/auth/login${text ? `?${text}` : ""}`;
 }
+
+const RESET_PAGE = "/auth/reset-password";
+
+/** Where a failed email link or social sign-in goes. A dead reset link leads to the form that sends a new one. */
+export function failedCallbackPath(error: string, next: string) {
+  if (next === RESET_PAGE || next.startsWith(`${RESET_PAGE}?`)) {
+    return `/auth/forgot-password?${new URLSearchParams({ error: "This reset link no longer works. Ask for a new one below." })}`;
+  }
+  return authRedirectPath({ error, next });
+}

@@ -8,6 +8,7 @@ import { configuredWebOrigin, resolveWebOrigin } from "@/lib/auth/web-origin";
 import { markSignUp } from "@/lib/analytics/mark-sign-up";
 import { createClient } from "@/lib/supabase/server";
 import { requestedProvider } from "@/lib/auth/providers";
+import { sitePassword } from "@/lib/site-gate";
 
 type AuthMode = "login" | "signup";
 
@@ -192,6 +193,10 @@ export async function updatePassword(formData: FormData) {
     redirectTo(authPath("/auth/reset-password", { error: error.message }));
   }
 
+  // Before launch the log-in page is behind the site password, which app users don't have.
+  if (sitePassword()) {
+    redirectTo(authPath("/auth/forgot-password", { message: "Your password was updated. Log in with it in the TalentSouq app." }));
+  }
   redirectTo(authRedirectPath({ message: "Your password was updated. Log in with the new password." }));
 }
 

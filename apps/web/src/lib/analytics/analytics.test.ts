@@ -49,6 +49,12 @@ describe("addresses sent to trackers", () => {
     expect(cleanUrl(`${ORIGIN}/?utm_source=mail&utm_content=sara@example.com&utm_term=%2B971501234567`)).toBe(`${ORIGIN}/?utm_source=mail`);
   });
 
+  it("keeps ad ids and dates in campaign parameters", () => {
+    const url = `${ORIGIN}/?utm_source=facebook&utm_campaign=120211234567890123&utm_content=sale-20261222`;
+    expect(cleanUrl(url)).toBe(url);
+    expect(cleanUrl(`${ORIGIN}/?utm_term=00971%2050%20123%204567`)).toBe(`${ORIGIN}/`);
+  });
+
   it("reduces other sites to their origin", () => {
     expect(cleanReferrer("https://mail.example.com/inbox?user=sara", ORIGIN)).toBe("https://mail.example.com/");
     expect(cleanReferrer(`${ORIGIN}/jobs/${UUID}?q=x`, ORIGIN)).toBe(`${ORIGIN}/jobs/:id`);

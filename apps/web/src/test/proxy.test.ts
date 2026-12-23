@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { proxy } from "@/proxy";
+import { config, proxy } from "@/proxy";
 
 const KEYS = [
   "SUPABASE_URL",
@@ -91,6 +91,22 @@ describe("pre-launch password gate", () => {
       expect(res.headers.get("www-authenticate")).toContain("Basic");
       expect(res.headers.get("x-robots-tag")).toContain("noindex");
     }
+  });
+
+  it("never opens the sign-in box for a page's background requests", async () => {
+    const background = await proxy(new NextRequest("https://talentsouq.it.com/jobs", { headers: { "sec-fetch-dest": "empty", "sec-fetch-mode": "cors" } }));
+    expect(background.status).toBe(401);
+    expect(background.headers.get("www-authenticate")).toBeNull();
+    const visit = await proxy(new NextRequest("https://talentsouq.it.com/jobs", { headers: { "sec-fetch-dest": "document", "sec-fetch-mode": "navigate" } }));
+    expect(visit.headers.get("www-authenticate")).toContain("pre-launch");
+    // Node's fetch, as the production monitor uses it, sends only this one.
+    const monitor = await proxy(new NextRequest("https://talentsouq.it.com/jobs", { headers: { "sec-fetch-mode": "cors" } }));
+    expect(monitor.headers.get("www-authenticate")).toContain("pre-launch");
+  });
+
+  it("covers the sitemap, which lists every job", () => {
+    expect(new RegExp(`^${config.matcher[0]}$`).test("/sitemap.xml")).toBe(true);
+    expect(new RegExp(`^${config.matcher[0]}$`).test("/robots.txt")).toBe(false);
   });
 
   it("rejects a wrong password", async () => {

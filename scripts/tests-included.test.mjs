@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { verdict } from "./tests-included.mjs";
+import { changedFiles, verdict } from "./tests-included.mjs";
 
 const PAGE = "apps/web/src/app/jobs/page.tsx";
 
@@ -20,4 +20,11 @@ test("docs, config and images alone need no test", () => {
 test("the label skips the rule, other labels don't", () => {
   assert.equal(verdict([PAGE], ["no-tests-needed"]), null);
   assert.notEqual(verdict([PAGE], ["bug"]), null);
+});
+
+test("deleting a test doesn't count as including one", () => {
+  const files = changedFiles("M\tscripts/a.mjs\nD\tscripts/a.test.mjs\n");
+  assert.deepEqual(files, ["scripts/a.mjs"]);
+  assert.notEqual(verdict(files), null);
+  assert.equal(verdict(changedFiles("M\tscripts/a.mjs\nA\tscripts/a.test.mjs\n")), null);
 });

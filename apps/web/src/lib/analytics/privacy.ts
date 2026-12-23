@@ -20,6 +20,15 @@ export function looksPersonal(value: string): boolean {
   return /@|%40/i.test(value) || /\+?\d(?:[\s().-]*\d){7,}/.test(value);
 }
 
+/**
+ * Campaign names are written by us, and often hold an ad id or a date
+ * ("120211234567890123", "sale-20261222"), so digits alone are fine there. An
+ * e-mail address or an international phone number (+971…, 00971…) is not.
+ */
+function personalCampaign(value: string): boolean {
+  return /@|%40/i.test(value) || /(?:\+|(?<!\d)00)[\s().-]*\d(?:[\s().-]*\d){6,}/.test(value);
+}
+
 function cleanSegment(segment: string): string {
   const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
   const token = /^(?=.*\d)[A-Za-z0-9_-]{24,}$/;
@@ -42,7 +51,7 @@ export function cleanUrl(href: string): string {
     const value = url.searchParams.get(name);
     if (!value || value.length > 300) continue;
     // Click ids are random strings that can contain long digit runs; only an "@" is suspicious there.
-    const personal = name.startsWith("utm_") ? looksPersonal(value) : value.includes("@");
+    const personal = name.startsWith("utm_") ? personalCampaign(value) : value.includes("@");
     if (!personal) kept.set(name, value);
   }
   const query = kept.toString();
