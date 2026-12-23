@@ -61,7 +61,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
             <Stopped>{arabic ? "تعرّف على الشركات التي توظّف في الخليج وسوريا." : "Meet the teams hiring across the Gulf and Syria."}</Stopped>
           </h1>
           <p className="m-0 mt-4 max-w-2xl text-[17px] leading-relaxed text-ts-muted">
-            {arabic ? "تعرّف على طريقة عمل الفريق قبل أن تتقدّم." : "See how a team works before you apply."}
+            {arabic ? "اطّلع على بيئة العمل قبل التقديم." : "See how a team works before you apply."}
           </p>
 
           {all.length > 0 ? (
@@ -142,17 +142,17 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
               <p className="m-0 max-w-md text-[15px] text-ts-muted">
                 {hasFilters
                   ? arabic
-                    ? "جرّب اسماً أو قطاعاً آخر، أو امسح عوامل التصفية."
+                    ? "جرّب اسمًا أو قطاعًا آخر، أو أعد ضبط الفلاتر."
                     : "Try another name or industry, or clear the filters."
                   : arabic
-                    ? "أصحاب العمل ينضمّون الآن. هل تبحث عن موظفين؟ أنشئ حساب شركة وانشر وظيفتك الأولى."
+                    ? "أصحاب العمل ينضمّون الآن. هل تبحث عن كفاءات؟ أنشئ حساب شركة وانشر وظيفتك الأولى."
                     : "Employers are joining now. Hiring? Create a company account and post your first role."}
               </p>
               <Link
                 href={hasFilters ? "/companies" : "/auth/login?mode=signup"}
                 className="inline-flex h-11 items-center rounded-ts-md border-[1.5px] border-ts-primary bg-transparent text-ts-primary hover:bg-ts-primary-tint px-5 text-sm font-medium transition-colors"
               >
-                {hasFilters ? (arabic ? "مسح عوامل التصفية" : "Clear filters") : arabic ? "ابدأ التوظيف" : "Start hiring"}
+                {hasFilters ? (arabic ? "أعد ضبط الفلاتر" : "Clear filters") : arabic ? "ابدأ التوظيف" : "Start hiring"}
               </Link>
             </div>
           )}
@@ -176,7 +176,7 @@ function CompanyCard({ company, locale, showCount }: { company: PublicCompany; l
             company.openRoles > 0 ? "bg-ts-primary-tint text-ts-on-primary-tint" : "bg-ts-surface-2 text-ts-muted"
           )}
         >
-          {showCount ? rolesCount(company.openRoles, locale) : company.openRoles > 0 ? (locale === "ar" ? "يوظّف الآن" : "Hiring") : locale === "ar" ? "لا وظائف مفتوحة" : "No open roles"}
+          {showCount ? rolesCount(company.openRoles, locale) : company.openRoles > 0 ? (locale === "ar" ? "توظّف الآن" : "Hiring") : locale === "ar" ? "لا توجد وظائف متاحة" : "No open roles"}
         </span>
       </div>
       <div className="min-w-0">

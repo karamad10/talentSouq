@@ -36,10 +36,10 @@ export function JobSearchForm({
       <label className={field}>
         <Search size={18} aria-hidden="true" className="shrink-0 text-ts-subtle" />
         <span className="sr-only">{locale === "ar" ? "ابحث عن وظائف" : "Search jobs"}</span>
-        <input name="q" defaultValue={q} placeholder={locale === "ar" ? "المسمى الوظيفي أو الشركة" : "Role, skill, or company"} className={input} />
+        <input name="q" defaultValue={q} placeholder={locale === "ar" ? "المسمى الوظيفي أو المهارة أو الشركة" : "Role, skill, or company"} className={input} />
       </label>
       <span aria-hidden="true" className="hidden h-6 w-px shrink-0 bg-ts-line min-[700px]:block" />
-      <label className={cn(field, "min-[700px]:max-w-56")}>
+      <label className={cn(field, locale === "ar" ? "min-[700px]:max-w-44" : "min-[700px]:max-w-56")}>
         <MapPin size={18} aria-hidden="true" className="shrink-0 text-ts-subtle" />
         <span className="sr-only">{locale === "ar" ? "الموقع" : "Location"}</span>
         <input name="location" defaultValue={location} placeholder={locale === "ar" ? "المدينة أو الدولة" : "City, country, or remote"} className={input} />

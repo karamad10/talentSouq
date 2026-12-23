@@ -6,6 +6,7 @@ import { Logo } from "@/components/logo";
 import type { Locale } from "@/lib/i18n";
 import { dictionary } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
+import { placeLabel } from "@/lib/places";
 import { BRAND } from "@/lib/brand";
 import { CookieSettingsButton } from "@/components/consent/cookie-settings-button";
 import { trackingConfigured, trackingIds } from "@/lib/analytics/config";
@@ -241,7 +242,7 @@ export function PublicFooter({ locale }: { locale: Locale }) {
         <StoreBadges locale={locale} size={40} className="text-ts-on-strong" />
       </Container>
       <Container className="mt-7 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-ts-on-strong/10 pt-4 text-[13px] text-ts-on-strong/60">
-        <span>{BRAND.cities}</span>
+        <span>{BRAND.cities.split(" · ").map((city) => placeLabel(city, locale)).join(" · ")}</span>
         <span>
           © {new Date().getFullYear()} TalentSouq ·{" "}
           <a

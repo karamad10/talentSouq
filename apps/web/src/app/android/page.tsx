@@ -29,7 +29,7 @@ export default async function AndroidPage() {
 
   const steps = arabic
     ? [
-        "اضغط «تحميل ملف APK». إن نبّهك المتصفح إلى أن الملف قد يكون ضاراً، فاختر «تحميل على أي حال».",
+        "اضغط «تحميل ملف APK». إن نبّهك المتصفح إلى أن الملف قد يكون ضارًا، فاختر «تحميل على أي حال».",
         "افتح الملف من الإشعارات أو من مجلد التنزيلات.",
         "إن طُلب منك ذلك، اسمح بتثبيت التطبيقات من هذا المصدر: الإعدادات ← «السماح من هذا المصدر» لمتصفحك، ثم ارجع.",
         "اضغط «تثبيت» ثم «فتح»، وسجّل الدخول بحسابك في TalentSouq.",
@@ -53,7 +53,7 @@ export default async function AndroidPage() {
           </h1>
           <p className="m-0 mt-5 max-w-xl text-[17px] leading-relaxed text-ts-on-strong-muted">
             {arabic
-              ? "إن لم يكن Google Play متاحاً على جهازك أو في بلدك، حمّل التطبيق مباشرة من هنا. إنه التطبيق نفسه الموجود في المتجر، وتسجّل الدخول فيه بالحساب نفسه."
+              ? "إن لم يكن Google Play متاحًا على جهازك أو في بلدك، حمّل التطبيق مباشرة من هنا. إنه التطبيق نفسه الموجود في المتجر، وتسجّل الدخول فيه بالحساب نفسه."
               : "If Google Play isn't available on your phone or in your country, download the app directly here. It is the same app as in the store, and you sign in with the same account."}
           </p>
           <a
@@ -65,7 +65,7 @@ export default async function AndroidPage() {
             {arabic ? "تحميل ملف APK" : "Download the APK"}
             {apk.sizeMb ? (
               <span className="font-semibold opacity-80">
-                · <bdi dir="ltr">{apk.sizeMb} MB</bdi>
+                · <bdi dir="ltr">{apk.sizeMb}</bdi> {arabic ? "ميغابايت" : "MB"}
               </span>
             ) : null}
           </a>
@@ -109,12 +109,12 @@ export default async function AndroidPage() {
             </h2>
             <p className="m-0 mt-3 text-[15px] leading-relaxed text-ts-muted">
               {arabic
-                ? "يتلقى التطبيق معظم التحسينات تلقائياً. وحين يصدر إصدار جديد يحتاج إلى تثبيت، حمّل أحدث ملف من هذه الصفحة وثبّته فوق التطبيق الحالي، دون أن تفقد حسابك أو بياناتك."
+                ? "يتلقى التطبيق معظم التحسينات تلقائيًا. وحين يصدر إصدار جديد يحتاج إلى تثبيت، حمّل أحدث ملف من هذه الصفحة وثبّته فوق التطبيق الحالي، دون أن تفقد حسابك أو بياناتك."
                 : "The app picks up most improvements by itself. When a new version needs installing, download the latest file from this page and install it over the app you have; your account and data stay."}
             </p>
             <p className="m-0 mt-3 text-[15px] leading-relaxed text-ts-muted">
               {arabic
-                ? "إن كان التطبيق مثبّتاً من Google Play فأبقِه كما هو. لا تستطيع إحدى النسختين تحديث الأخرى، فاحذف إحداهما قبل تثبيت الأخرى."
+                ? "إن كان التطبيق مثبّتًا من Google Play فأبقِه كما هو. لا تستطيع إحدى النسختين تحديث الأخرى، فاحذف إحداهما قبل تثبيت الأخرى."
                 : "Installed it from Google Play? Keep that one. The two versions can't update each other, so uninstall one before installing the other."}
             </p>
           </div>
@@ -123,7 +123,7 @@ export default async function AndroidPage() {
             <ShieldCheck size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
             <span className="min-w-0">
               {arabic
-                ? "حمّل الملف من هذه الصفحة فقط، ولا تثبّت نسخاً تصلك من مصادر أخرى."
+                ? "حمّل الملف من هذه الصفحة فقط، ولا تثبّت نسخًا تصلك من مصادر أخرى."
                 : "Only download the file from this page, never a copy sent to you from elsewhere."}
               {apk.sha256 ? (
                 <>

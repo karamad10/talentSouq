@@ -13,7 +13,8 @@ describe("brand constants (report RPT-2026-014)", () => {
 
   it("names Syria alongside the Gulf in both languages", () => {
     expect(dictionary.en.hero.body).toMatch(/Syria/);
-    expect(dictionary.ar.hero.body).toMatch(/سوريا/);
+    // The approved Arabic copy names it in the line above the headline.
+    expect(dictionary.ar.hero.eyebrow).toMatch(/سوريا/);
     expect(dictionary.en.proof.label).toMatch(/Syria/);
     expect(dictionary.ar.proof.label).toMatch(/سوريا/);
     expect(dictionary.en.sections.finalBody).toMatch(/Syria/);

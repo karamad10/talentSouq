@@ -106,7 +106,7 @@ export default async function CareerPage({ params }: { params: Promise<{ slug: s
         <Container className="flex flex-col gap-14">
           <div>
             <h2 className="m-0 text-2xl font-bold tracking-[-0.025em] text-ts-ink">
-              {arabic ? "الوظائف المفتوحة" : "Open roles"}
+              {arabic ? "الوظائف المتاحة" : "Open roles"}
               <span className="ms-3 text-base font-semibold text-ts-muted">{rolesCount(jobs.length, locale)}</span>
             </h2>
             {jobs.length > 0 ? (
@@ -117,7 +117,7 @@ export default async function CareerPage({ params }: { params: Promise<{ slug: s
               </div>
             ) : (
               <p className="m-0 mt-4 text-[15px] text-ts-muted">
-                {arabic ? "لا توجد وظائف متاحة حالياً. تابعنا قريباً." : "No open roles right now. Check back soon."}
+                {arabic ? "لا توجد وظائف متاحة حاليًا. تابعنا قريبًا." : "No open roles right now. Check back soon."}
               </p>
             )}
           </div>

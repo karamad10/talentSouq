@@ -11,6 +11,7 @@ import { getSessionUser } from "@/lib/auth/session";
 import { cn } from "@/lib/cn";
 import { categoryLabel, chipCategories, employmentTypeLabel, rolesCount, showVolume, workModeLabel } from "@/lib/labels";
 import { getPreferences } from "@/lib/locale";
+import { placeLabel } from "@/lib/places";
 import { Eyebrow, Stopped } from "@/components/brand-stop";
 
 export const metadata: Metadata = { title: "Find jobs", description: "Explore open opportunities across the Gulf and Syria." };
@@ -60,8 +61,11 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
     return hrefWith({ [key]: current === value ? "" : value });
   };
 
+  const results = arabic
+    ? [q && `نتائج البحث عن ${q}`, location && `${q ? "" : "نتائج البحث "}في ${placeLabel(location, locale)}`].filter(Boolean).join(" ")
+    : `Results for ${[q, location].filter(Boolean).join(" · ")}`;
   const subtitle = q || location
-    ? `${arabic ? "نتائج البحث عن" : "Results for"} ${[q, location].filter(Boolean).join(" · ")}`
+    ? results
     : arabic
       ? "وظائف متاحة الآن لدى أصحاب عمل في الخليج وسوريا"
       : "Roles open right now with employers across the Gulf and Syria";
@@ -91,7 +95,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
           <Container className="flex flex-col gap-3 min-[900px]:flex-row min-[900px]:flex-wrap min-[900px]:items-center min-[900px]:gap-x-6">
             <FacetRow showCounts={showVolume(board.total)} label={arabic ? "المجال" : "Function"} facets={board.facets.categories.filter((f) => f.value === category || chipCategories([f]).length > 0)} active={category} name={(v) => categoryLabel(v, locale)} href={(v) => facetHref("category", v)} />
             <FacetRow showCounts={showVolume(board.total)} label={arabic ? "نمط العمل" : "Work mode"} facets={board.facets.workModes} active={mode} name={(v) => workModeLabel(v, locale)} href={(v) => facetHref("mode", v)} />
-            <FacetRow showCounts={showVolume(board.total)} label={arabic ? "نوع العقد" : "Contract"} facets={board.facets.employmentTypes} active={type} name={(v) => employmentTypeLabel(v, locale)} href={(v) => facetHref("type", v)} />
+            <FacetRow showCounts={showVolume(board.total)} label={arabic ? "نوع الدوام" : "Contract"} facets={board.facets.employmentTypes} active={type} name={(v) => employmentTypeLabel(v, locale)} href={(v) => facetHref("type", v)} />
             {hasFilters ? (
               <Link href="/jobs" className="inline-flex h-9 shrink-0 items-center gap-1.5 self-start rounded-ts-chip px-3 text-[13px] font-semibold text-ts-muted transition-colors hover:bg-ts-surface-2 hover:text-ts-ink">
                 <X size={14} aria-hidden="true" /> {arabic ? "مسح الكل" : "Clear all"}
@@ -106,16 +110,16 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="min-w-0">
               <h2 className="m-0 text-2xl font-bold tracking-[-0.025em] text-ts-ink">
-                {showVolume(board.total) || hasFilters ? rolesCount(board.total, locale) : arabic ? "الوظائف المفتوحة" : "Open roles"}
+                {showVolume(board.total) || hasFilters ? rolesCount(board.total, locale) : arabic ? "الوظائف المتاحة" : "Open roles"}
               </h2>
               <p className="m-0 mt-1.5 text-[15px] text-ts-muted">{subtitle}</p>
             </div>
             {board.total > 1 ? (
               <div className="flex items-center gap-2">
-                <span className="text-[13px] font-semibold text-ts-muted">{arabic ? "ترتيب" : "Sort"}</span>
+                <span className="text-[13px] font-semibold text-ts-muted">{arabic ? "الترتيب حسب" : "Sort"}</span>
                 {[
                   { value: "recent", label: arabic ? "الأحدث" : "Newest" },
-                  { value: "featured", label: arabic ? "المميزة أولاً" : "Featured first" }
+                  { value: "featured", label: arabic ? "المميزة أولًا" : "Featured first" }
                 ].map((option) => (
                   <Link
                     key={option.value}
@@ -162,22 +166,22 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
                 <Search size={24} />
               </span>
               <h3 className="m-0 text-xl font-bold text-ts-ink">
-                {hasFilters ? (arabic ? "لا توجد نتائج" : "No roles found") : arabic ? "أولى الوظائف في الطريق" : "First roles are on their way"}
+                {hasFilters ? (arabic ? "لا توجد وظائف متاحة" : "No roles found") : arabic ? "أولى الوظائف في الطريق" : "First roles are on their way"}
               </h3>
               <p className="m-0 max-w-md text-[15px] text-ts-muted">
                 {hasFilters
                   ? arabic
-                    ? "جرّب مسمّى وظيفياً أو موقعاً أعمّ، أو امسح عوامل التصفية."
+                    ? "جرّب مسمّى وظيفيًا آخر أو موقعًا أوسع، أو أعد ضبط الفلاتر."
                     : "Try a broader title, company, or location — or clear the filters."
                   : arabic
-                    ? "أصحاب العمل ينضمّون الآن. أنشئ ملفك لتكون جاهزاً حين تُنشر الوظائف."
+                    ? "أصحاب العمل ينضمّون الآن. أنشئ ملفك لتكون جاهزًا حين تُنشر الوظائف."
                     : "Employers are joining now. Create your profile so you are ready when roles go live."}
               </p>
               <Link
                 href={hasFilters ? "/jobs" : "/auth/login?mode=signup"}
                 className="inline-flex h-11 items-center rounded-ts-md border-[1.5px] border-ts-primary bg-transparent text-ts-primary hover:bg-ts-primary-tint px-5 text-sm font-medium transition-colors"
               >
-                {hasFilters ? (arabic ? "مسح عوامل التصفية" : "Clear filters") : arabic ? "أنشئ ملفك" : "Create your profile"}
+                {hasFilters ? (arabic ? "أعد ضبط الفلاتر" : "Clear filters") : arabic ? "أنشئ ملفك" : "Create your profile"}
               </Link>
             </div>
           )}

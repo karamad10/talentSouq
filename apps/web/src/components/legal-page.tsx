@@ -53,7 +53,7 @@ export function LegalPage({
           </Link>
           <p className="eyebrow">{arabic ? "قانوني" : "Legal"}</p>
           <h1>{title[locale]}</h1>
-          {arabic ? <p className="legal-summary">النص القانوني متاح حالياً باللغة الإنجليزية.</p> : null}
+          {arabic ? <p className="legal-summary">النص القانوني متاح حاليًا باللغة الإنجليزية.</p> : null}
           <p className="legal-summary" {...body}>
             {summary}
           </p>

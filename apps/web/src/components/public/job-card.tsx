@@ -1,4 +1,5 @@
-import { formatJobTitle, formatLocation } from "@/lib/text-format";
+import { placeLabel } from "@/lib/places";
+import { formatJobTitle } from "@/lib/text-format";
 import { ArrowUpRight, MapPin, Zap } from "lucide-react";
 import Link from "next/link";
 import type { PublicJob } from "@/data/public-jobs";
@@ -62,7 +63,7 @@ export function CompanyAvatar({ name, logoUrl, size = "md" }: { name: string; lo
 export function PublicJobCard({ job, locale = "en" }: { job: PublicJob; locale?: Locale }) {
   const arabic = locale === "ar";
   const name = companyName(job, locale);
-  const place = [job.location ? formatLocation(job.location) : null, workModeLabel(job.workMode, locale)].filter(Boolean).join(" · ");
+  const place = [placeLabel(job.location, locale), workModeLabel(job.workMode, locale)].filter(Boolean).join(" · ");
   return (
     <article className="group relative flex h-full min-w-0 flex-col gap-4 rounded-ts-xl border border-transparent bg-ts-surface p-5 shadow-ts-card transition-shadow hover:shadow-ts-lift min-[560px]:p-6">
       <div className="flex items-start justify-between gap-3">
@@ -75,7 +76,7 @@ export function PublicJobCard({ job, locale = "en" }: { job: PublicJob; locale?:
           <span className="min-w-0 truncate">{name}</span>
           {job.company.verified ? <VerifiedBadge locale={locale} size={14} /> : null}
         </p>
-        <h3 className="m-0 mt-1.5 text-[17px] leading-snug [unicode-bidi:plaintext] font-semibold tracking-[-0.02em] text-ts-ink min-[560px]:text-[19px]">
+        <h3 className="m-0 mt-1.5 text-[17px] rtl:text-right leading-snug [unicode-bidi:plaintext] font-semibold tracking-[-0.02em] text-ts-ink min-[560px]:text-[19px]">
           <Link href={`/jobs/${job.id}`} className="after:absolute after:inset-0 group-hover:text-ts-primary-deep">
             {jobTitle(job, locale)}
           </Link>

@@ -32,7 +32,7 @@ export function StoreBadges({ locale, size = 44, className }: { locale: Locale; 
           ))}
         </div>
         <p className="m-0 text-[13px] text-current opacity-80">
-          {arabic ? "قريباً على App Store وGoogle Play. " : "Coming soon to the App Store and Google Play. "}
+          {arabic ? "قريبًا على App Store وGoogle Play. " : "Coming soon to the App Store and Google Play. "}
           <a href="/auth/login?mode=signup" className="font-semibold underline underline-offset-4">
             {arabic ? "أنشئ حسابك الآن" : "Create your account now"}
           </a>

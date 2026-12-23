@@ -94,8 +94,8 @@ const DAY = 24 * HOUR;
 const AR = {
   minutes: { one: "منذ دقيقة", two: "منذ دقيقتين", few: "منذ {n} دقائق", many: "منذ {n} دقيقة", other: "منذ {n} دقيقة" },
   hours: { one: "منذ ساعة", two: "منذ ساعتين", few: "منذ {n} ساعات", many: "منذ {n} ساعة", other: "منذ {n} ساعة" },
-  days: { one: "أمس", two: "منذ يومين", few: "منذ {n} أيام", many: "منذ {n} يوماً", other: "منذ {n} يوم" },
-  months: { one: "منذ شهر", two: "منذ شهرين", few: "منذ {n} أشهر", many: "منذ {n} شهراً", other: "منذ {n} شهر" },
+  days: { one: "أمس", two: "منذ يومين", few: "منذ {n} أيام", many: "منذ {n} يومًا", other: "منذ {n} يوم" },
+  months: { one: "منذ شهر", two: "منذ شهرين", few: "منذ {n} أشهر", many: "منذ {n} شهرًا", other: "منذ {n} شهر" },
   years: { one: "منذ سنة", two: "منذ سنتين", few: "منذ {n} سنوات", many: "منذ {n} سنة", other: "منذ {n} سنة" }
 } satisfies Record<string, ArabicForms>;
 
@@ -140,15 +140,23 @@ export function formatDate(iso: string | null | undefined, locale: Locale): stri
   }).format(date);
 }
 
+const AR_YEARS: ArabicForms = { zero: "أقل من سنة", one: "سنة واحدة", two: "سنتان", few: "{n} سنوات", many: "{n} سنة", other: "{n} سنة" };
+
 /** "3–5 years" / «3–5 سنوات». Null when the employer set no range. */
 export function experienceLabel(min: number | null | undefined, max: number | null | undefined, locale: Locale): string | null {
   const ar = locale === "ar";
   const lo = min ?? null;
   const hi = max ?? null;
   if (lo === null && hi === null) return null;
-  if (lo !== null && hi !== null) return lo === hi ? (ar ? `${lo} سنوات` : `${lo} years`) : ar ? `${lo}–${hi} سنوات` : `${lo}–${hi} years`;
-  if (lo !== null) return ar ? `${lo}+ سنوات` : `${lo}+ years`;
-  return ar ? `حتى ${hi} سنوات` : `Up to ${hi} years`;
+  if (ar) {
+    // The noun follows the last number: «3–5 سنوات» but «10–15 سنة».
+    const range = lo !== null && hi !== null && lo !== hi;
+    const years = range && hi > 2 ? arabicCount(hi, AR_YEARS).replace(String(hi), `${lo}–${hi}`) : range ? `${lo}–${hi} سنة` : arabicCount((lo ?? hi)!, AR_YEARS);
+    if (lo !== null && hi !== null) return years;
+    return lo !== null ? (lo === 0 ? "لا تُشترط خبرة" : `${years} على الأقل`) : `حتى ${hi === 2 ? "سنتين" : years}`;
+  }
+  if (lo !== null && hi !== null) return lo === hi ? `${lo} years` : `${lo}–${hi} years`;
+  return lo !== null ? `${lo}+ years` : `Up to ${hi} years`;
 }
 
 // ── Counts ──────────────────────────────────────────────────────────────────
@@ -172,13 +180,13 @@ export function chipCategories<T extends { value: string; count: number }>(facet
 
 export function rolesCount(n: number, locale: Locale): string {
   if (locale === "en") return n === 1 ? "1 open role" : `${n} open roles`;
-  if (n === 0) return "لا وظائف مفتوحة";
+  if (n === 0) return "لا توجد وظائف متاحة";
   return arabicCount(n, {
-    one: "وظيفة واحدة مفتوحة",
-    two: "وظيفتان مفتوحتان",
-    few: "{n} وظائف مفتوحة",
-    many: "{n} وظيفة مفتوحة",
-    other: "{n} وظيفة مفتوحة"
+    one: "وظيفة واحدة متاحة",
+    two: "وظيفتان متاحتان",
+    few: "{n} وظائف متاحة",
+    many: "{n} وظيفة متاحة",
+    other: "{n} وظيفة متاحة"
   });
 }
 
@@ -201,7 +209,19 @@ function compact(value: number): string {
   return `${k}k`.replace(".0k", "k");
 }
 
-/** "AED 12k–18k". The currency stays a code: it reads the same in both languages. */
+const CURRENCY_AR: Record<string, string> = {
+  AED: "درهم إماراتي",
+  SAR: "ريال سعودي",
+  QAR: "ريال قطري",
+  OMR: "ريال عُماني",
+  KWD: "دينار كويتي",
+  BHD: "دينار بحريني",
+  USD: "دولار أمريكي",
+  EUR: "يورو",
+  SYP: "ليرة سورية"
+};
+
+/** "AED 12k–18k" / «12,000–18,000 درهم إماراتي»: Arabic has no "k", so it gets the full number. */
 export function salaryLabel(
   min: number | null | undefined,
   max: number | null | undefined,
@@ -213,7 +233,12 @@ export function salaryLabel(
   const lo = min && min > 0 ? min : null;
   const hi = max && max > 0 ? max : null;
   if (!lo && !hi) return ar ? "الراتب غير معلن" : "Salary not disclosed";
+  if (ar) {
+    const full = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 0 });
+    const name = CURRENCY_AR[cur] ?? cur;
+    if (lo && hi) return lo === hi ? `${full(lo)} ${name}` : `${full(lo)}–${full(hi)} ${name}`;
+    return lo ? `من ${full(lo)} ${name}` : `حتى ${full(hi!)} ${name}`;
+  }
   if (lo && hi) return lo === hi ? `${cur} ${compact(lo)}` : `${cur} ${compact(lo)}–${compact(hi)}`;
-  if (lo) return ar ? `من ${cur} ${compact(lo)}` : `From ${cur} ${compact(lo)}`;
-  return ar ? `حتى ${cur} ${compact(hi!)}` : `Up to ${cur} ${compact(hi!)}`;
+  return lo ? `From ${cur} ${compact(lo)}` : `Up to ${cur} ${compact(hi!)}`;
 }
