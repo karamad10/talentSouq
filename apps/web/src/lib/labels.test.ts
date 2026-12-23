@@ -58,7 +58,7 @@ describe("postedLabel", () => {
     expect(postedLabel(ago(HOUR), "ar", NOW)).toBe("منذ ساعة");
     expect(postedLabel(ago(13 * HOUR), "ar", NOW)).toBe("منذ 13 ساعة");
     expect(postedLabel(ago(2 * DAY), "ar", NOW)).toBe("منذ يومين");
-    expect(postedLabel(ago(12 * DAY), "ar", NOW)).toBe("منذ 12 يوماً");
+    expect(postedLabel(ago(12 * DAY), "ar", NOW)).toBe("منذ 12 يومًا");
     expect(postedLabel(ago(40 * DAY), "ar", NOW)).toBe("منذ شهر");
   });
 
@@ -87,7 +87,14 @@ describe("formatDate and experienceLabel", () => {
 
   it("describes an experience range", () => {
     expect(experienceLabel(3, 5, "en")).toBe("3–5 years");
-    expect(experienceLabel(3, null, "ar")).toBe("3+ سنوات");
+    expect(experienceLabel(3, null, "ar")).toBe("3 سنوات على الأقل");
+    expect(experienceLabel(3, 5, "ar")).toBe("3–5 سنوات");
+    expect(experienceLabel(10, 15, "ar")).toBe("10–15 سنة");
+    expect(experienceLabel(0, 2, "ar")).toBe("0–2 سنة");
+    expect(experienceLabel(null, 2, "ar")).toBe("حتى سنتين");
+    expect(experienceLabel(1, 1, "ar")).toBe("سنة واحدة");
+    expect(experienceLabel(0, null, "ar")).toBe("لا تُشترط خبرة");
+    expect(experienceLabel(10, 15, "en")).toBe("10–15 years");
     expect(experienceLabel(null, null, "en")).toBeNull();
   });
 });
@@ -96,11 +103,11 @@ describe("rolesCount", () => {
   it("pluralises in English and in Arabic", () => {
     expect(rolesCount(1, "en")).toBe("1 open role");
     expect(rolesCount(4, "en")).toBe("4 open roles");
-    expect(rolesCount(1, "ar")).toBe("وظيفة واحدة مفتوحة");
-    expect(rolesCount(2, "ar")).toBe("وظيفتان مفتوحتان");
-    expect(rolesCount(3, "ar")).toBe("3 وظائف مفتوحة");
-    expect(rolesCount(15, "ar")).toBe("15 وظيفة مفتوحة");
-    expect(rolesCount(0, "ar")).toBe("لا وظائف مفتوحة");
+    expect(rolesCount(1, "ar")).toBe("وظيفة واحدة متاحة");
+    expect(rolesCount(2, "ar")).toBe("وظيفتان متاحتان");
+    expect(rolesCount(3, "ar")).toBe("3 وظائف متاحة");
+    expect(rolesCount(15, "ar")).toBe("15 وظيفة متاحة");
+    expect(rolesCount(0, "ar")).toBe("لا توجد وظائف متاحة");
   });
 });
 
@@ -112,11 +119,11 @@ describe("salaryLabel", () => {
 
   it("formats a range, a floor and a ceiling", () => {
     expect(salaryLabel(12000, 18000, "AED", "en")).toBe("AED 12k–18k");
-    expect(salaryLabel(12000, 18000, "AED", "ar")).toBe("AED 12k–18k");
+    expect(salaryLabel(12000, 18000, "AED", "ar")).toBe("12,000–18,000 درهم إماراتي");
     expect(salaryLabel(12500, null, "SAR", "en")).toBe("From SAR 12.5k");
-    expect(salaryLabel(12500, null, "SAR", "ar")).toBe("من SAR 12.5k");
+    expect(salaryLabel(12500, null, "SAR", "ar")).toBe("من 12,500 ريال سعودي");
     expect(salaryLabel(null, 900, "USD", "en")).toBe("Up to USD 900");
-    expect(salaryLabel(null, 900, "USD", "ar")).toBe("حتى USD 900");
+    expect(salaryLabel(null, 900, "USD", "ar")).toBe("حتى 900 دولار أمريكي");
   });
 });
 

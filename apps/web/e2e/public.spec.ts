@@ -166,12 +166,34 @@ async function inArabic(page: Page) {
   await page.context().addCookies([{ name: "ts-locale", value: "ar", url: page.url() === "about:blank" ? "http://localhost:3011" : page.url() }]);
 }
 
+test("the Arabic home and jobs pages use the approved wording", async ({ page }) => {
+  await inArabic(page);
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/طموحك\s*\.?\s*يستحق الفرصة المناسبة/);
+  await expect(page.getByText("منصة توظيف ذكية في الخليج وسوريا").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "أبحث عن كفاءات" }).first()).toBeVisible();
+
+  await expect(page.locator("footer").getByText("دبي · الرياض · الدوحة · دمشق")).toBeVisible();
+  // The Latin heading face has no Arabic letters; headings must use the Arabic one.
+  const face = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).fontFamily);
+  expect(await face("h1")).toBe(await face("body"));
+  expect(await face("h1")).toMatch(/Plex Sans Arabic/);
+
+  await page.goto("/jobs?q=zzqqxx");
+  await expect(page.getByPlaceholder("المسمى الوظيفي أو المهارة أو الشركة")).toBeVisible();
+  await expect(page.getByRole("link", { name: "أعد ضبط الفلاتر" })).toHaveAttribute("href", "/jobs");
+  await expect(page.getByText("نتائج البحث عن zzqqxx")).toBeVisible();
+
+  await page.goto("/auth/login?mode=signup");
+  await expect(page.getByPlaceholder("8 أحرف أو أرقام أو رموز على الأقل")).toBeVisible();
+});
+
 test("auth and 404 pages speak Arabic", async ({ page }) => {
   await inArabic(page);
   await page.goto("/auth/login");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   // The brand panel holding the <h1> is hidden on phones; the form heading is not.
-  await expect(page.locator("h1")).toContainText("أهلاً بعودتك");
+  await expect(page.locator("h1")).toContainText("أهلًا بعودتك");
   await expect(page.getByRole("heading", { level: 2 })).toHaveText("تسجيل الدخول");
   await expect(page.getByText("Log in", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "نسيت كلمة المرور؟" })).toBeVisible();
@@ -189,7 +211,7 @@ test("legal pages keep the English text but speak Arabic around it", async ({ pa
   await inArabic(page);
   await page.goto("/privacy");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("سياسة الخصوصية");
-  await expect(page.getByText("النص القانوني متاح حالياً باللغة الإنجليزية.")).toBeVisible();
+  await expect(page.getByText("النص القانوني متاح حاليًا باللغة الإنجليزية.")).toBeVisible();
   await expect(page.getByText(/^آخر تحديث:/)).toBeVisible();
   await expect(page.getByRole("link", { name: "اقرأ شروط الخدمة" })).toHaveAttribute("href", "/terms");
 });

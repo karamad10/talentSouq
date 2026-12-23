@@ -70,7 +70,7 @@ export default async function DownloadPage() {
                   ? "أنت مسجّل الدخول. ملفك وطلباتك ورسائلك ووظائفك المنشورة كلها في التطبيق؛ سجّل الدخول فيه بالحساب نفسه."
                   : "You are signed in. Your profile, applications, messages and job posts live in the app: sign in there with the same account."
                 : arabic
-                  ? "اكتشف الوظائف، وقدّم طلباتك، وتابع مستجداتها، وتلقَّ إشعاراً حين يطّلع صاحب العمل على طلبك، كل ذلك عبر تطبيق TalentSouq. حمّل التطبيق وابدأ رحلتك نحو فرصة أفضل."
+                  ? "اكتشف الوظائف، وقدّم طلباتك، وتابع مستجداتها، وتلقَّ إشعارًا حين يطّلع صاحب العمل على طلبك، كل ذلك عبر تطبيق TalentSouq. حمّل التطبيق وابدأ رحلتك نحو فرصة أفضل."
                   : "Apply for roles, follow your applications, and get a notification when an employer replies."}
             </p>
 
@@ -123,7 +123,7 @@ export default async function DownloadPage() {
               </h2>
               <p className="m-0 mt-2 text-[15px] leading-relaxed text-ts-muted">
                 {arabic
-                  ? "ثبّت التطبيق من Google Play إن كان متاحاً في بلدك. التحميل المباشر مخصّص للأجهزة التي لا يتوفر عليها Google Play، ولا يُحدَّث عبر Google Play لاحقاً."
+                  ? "ثبّت التطبيق من Google Play إن كان متاحًا في بلدك. التحميل المباشر مخصّص للأجهزة التي لا يتوفر عليها Google Play، ولا يُحدَّث عبر Google Play لاحقًا."
                   : "Install from Google Play when it is available in your country; the direct download is for devices without Play access. It cannot be updated from Play."}
               </p>
               <a
@@ -135,7 +135,7 @@ export default async function DownloadPage() {
                 {arabic ? "تحميل ملف APK" : "Download the APK"}
                 {links.apk.sizeMb ? (
                   <span className="font-semibold text-ts-muted">
-                    · <bdi dir="ltr">{links.apk.sizeMb} MB</bdi>
+                    · <bdi dir="ltr">{links.apk.sizeMb}</bdi> {arabic ? "ميغابايت" : "MB"}
                   </span>
                 ) : null}
               </a>

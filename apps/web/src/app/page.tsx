@@ -69,7 +69,8 @@ export default async function HomePage() {
           <div className="min-w-0">
             <Eyebrow>{copy.hero.eyebrow}</Eyebrow>
             <h1 className="m-0 mt-5 text-[clamp(2.3rem,5.6vw,4.1rem)] leading-[1.05] font-bold tracking-[-0.04em] text-balance text-ts-ink">
-              <Stopped>{copy.hero.titleStart}</Stopped>
+              {/* Two sentences in English, one in Arabic: only a sentence gets the stop. */}
+              {arabic ? copy.hero.titleStart : <Stopped>{copy.hero.titleStart}</Stopped>}
               <br />
               <span className="text-ts-primary">
                 <Stopped>{copy.hero.titleAccent}</Stopped>
@@ -93,7 +94,7 @@ export default async function HomePage() {
 
             {categories.length > 0 ? (
               <div className="mt-7 flex flex-wrap items-baseline gap-x-5 gap-y-2.5">
-                <span className="text-[13px] text-ts-subtle">{arabic ? "الأكثر طلباً" : "Popular"}</span>
+                <span className="text-[13px] text-ts-subtle">{arabic ? "الأكثر طلبًا" : "Popular"}</span>
                 {categories.slice(0, 5).map((item) => (
                   <Link
                     key={item.value}
@@ -143,7 +144,7 @@ export default async function HomePage() {
       {hiring.length > 0 ? (
         <section className="border-y border-ts-line-soft bg-ts-paper py-7">
           <Container className="flex flex-col gap-4 min-[900px]:flex-row min-[900px]:flex-wrap min-[900px]:items-center min-[900px]:gap-x-9">
-            <Eyebrow>{arabic ? "يوظّفون الآن" : "Hiring right now"}</Eyebrow>
+            <Eyebrow>{arabic ? "شركات تبحث عن كفاءات" : "Hiring right now"}</Eyebrow>
             <div className="-mx-5 flex items-center gap-x-7 gap-y-3 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[900px]:mx-0 min-[900px]:flex-wrap min-[900px]:overflow-visible min-[900px]:px-0">
               {hiring.map((company, index) => (
                 <Link
@@ -236,7 +237,7 @@ export default async function HomePage() {
             <ul className="m-0 mt-6 flex list-none flex-col gap-3 p-0">
               {[
                 arabic ? "ملف مهني متكامل" : "One complete professional profile",
-                arabic ? "اقتراحات وظائف أذكى" : "Smarter role recommendations",
+                arabic ? "فرص وظيفية تناسب مؤهلاتك" : "Smarter role recommendations",
                 arabic ? "متابعة واضحة لطلباتك" : "Clear application tracking"
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3 text-[15px] text-ts-ink">
@@ -306,7 +307,7 @@ export default async function HomePage() {
               <ul className="m-0 flex list-none flex-col p-0">
                 {[
                   arabic ? "طلب جديد" : "New applicant",
-                  arabic ? "القائمة المختصرة" : "Shortlisted",
+                  arabic ? "ضمن قائمة المرشحين المختارين" : "Shortlisted",
                   arabic ? "مقابلة" : "Interview",
                   arabic ? "عرض وظيفي" : "Offer"
                 ].map((stage) => (
@@ -332,8 +333,8 @@ export default async function HomePage() {
             <ul className="m-0 mt-6 flex list-none flex-col gap-3 p-0">
               {[
                 arabic ? "الوظائف والمتقدمون في شاشة واحدة" : "Jobs and applicants in one view",
-                arabic ? "مراحل توظيف واضحة يتشاركها فريقك" : "A clear, collaborative pipeline",
-                arabic ? "مطابقة المواهب بالذكاء الاصطناعي" : "AI-assisted talent matching"
+                arabic ? "مراحل توظيف واضحة يتابعها فريقك" : "A clear, collaborative pipeline",
+                arabic ? "مطابقة المرشحين مع الوظائف باستخدام الذكاء الاصطناعي" : "AI-assisted talent matching"
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3 text-[15px] text-ts-ink">
                   <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full bg-ts-accent-tint text-ts-accent-deep">

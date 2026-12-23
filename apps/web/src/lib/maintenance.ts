@@ -5,7 +5,7 @@ export type AppStatus = { maintenance?: { enabled?: boolean; message_en?: string
 
 const FALLBACK = {
   en: "TalentSouq is down for a short maintenance. We'll be right back.",
-  ar: "تالنت سوق متوقف لصيانة قصيرة. سنعود قريباً."
+  ar: "تالنت سوق متوقف لصيانة قصيرة. سنعود قريبًا."
 } as const;
 
 /**

@@ -15,6 +15,7 @@ import type { Locale } from "@/lib/i18n";
 import { categoryLabel, employmentTypeLabel, experienceLabel, formatDate, postedLabel, salaryLabel, workModeLabel } from "@/lib/labels";
 import { jobPostingJsonLd, serializeJsonLd } from "@/lib/job-posting";
 import { getLocale, getPreferences } from "@/lib/locale";
+import { placeLabel } from "@/lib/places";
 import { logEmailClick } from "@/lib/job-match-email";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!job) return {};
   const title = jobTitle(job, locale);
   const name = companyName(job, locale);
-  const where = job.location ? (locale === "ar" ? ` في ${job.location}` : ` in ${job.location}`) : "";
+  const where = job.location ? (locale === "ar" ? ` في ${placeLabel(job.location, locale)}` : ` in ${job.location}`) : "";
   const description = locale === "ar" ? `${title} لدى ${name}${where}.` : `${title} at ${name}${where}.`;
   return { title, description, openGraph: { title: `${title} · ${name}`, description, url: `/jobs/${job.id}` } };
 }
@@ -67,8 +68,8 @@ export default async function JobDetailPage({
 
   const facts = [
     { icon: Wallet, label: arabic ? "الراتب" : "Salary", value: salaryLabel(job.salaryMin, job.salaryMax, job.currency, locale) },
-    { icon: BriefcaseBusiness, label: arabic ? "نوع العقد" : "Contract", value: employmentTypeLabel(job.employmentType, locale) },
-    { icon: MapPin, label: arabic ? "الموقع" : "Location", value: [job.location, workModeLabel(job.workMode, locale)].filter(Boolean).join(" · ") },
+    { icon: BriefcaseBusiness, label: arabic ? "نوع الدوام" : "Contract", value: employmentTypeLabel(job.employmentType, locale) },
+    { icon: MapPin, label: arabic ? "الموقع" : "Location", value: [placeLabel(job.location, locale), workModeLabel(job.workMode, locale)].filter(Boolean).join(" · ") },
     { icon: GraduationCap, label: arabic ? "الخبرة" : "Experience", value: experienceLabel(job.experienceMin, job.experienceMax, locale) },
     { icon: CalendarClock, label: arabic ? "آخر موعد للتقديم" : "Apply by", value: formatDate(job.deadline, locale) },
     { icon: Clock3, label: arabic ? "تاريخ النشر" : "Posted", value: postedLabel(job.createdAt, locale) }
@@ -99,7 +100,7 @@ export default async function JobDetailPage({
               <p className="m-0 mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px] text-ts-muted">
                 {job.location ? (
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin size={16} aria-hidden="true" /> {job.location}
+                    <MapPin size={16} aria-hidden="true" /> {placeLabel(job.location, locale)}
                   </span>
                 ) : null}
                 <span className="inline-flex items-center gap-1.5">
@@ -163,7 +164,7 @@ export default async function JobDetailPage({
 
           <aside className="flex min-w-0 flex-col gap-6 min-[1000px]:sticky min-[1000px]:top-8">
             <div className="rounded-ts-lg bg-ts-surface p-6 shadow-ts-card">
-              <h2 className="m-0 text-xl font-bold tracking-[-0.02em] text-ts-ink">{arabic ? "مهتم بهذه الوظيفة؟" : "Interested in this role?"}</h2>
+              <h2 className="m-0 text-xl font-bold tracking-[-0.02em] text-ts-ink">{arabic ? "هل تهمّك هذه الوظيفة؟" : "Interested in this role?"}</h2>
               <p className="m-0 mt-2 text-[15px] leading-relaxed text-ts-muted">
                 {apply.kind === "external"
                   ? arabic
@@ -171,7 +172,7 @@ export default async function JobDetailPage({
                     : "This employer takes applications on their own site."
                   : apply.kind === "signup"
                     ? arabic
-                      ? "أنشئ حساباً مجانياً للتقديم بملفك وسيرتك الذاتية، وتابع طلبك خطوة بخطوة."
+                      ? "أنشئ حسابًا مجانيًا للتقديم بملفك وسيرتك الذاتية، وتابع طلبك خطوة بخطوة."
                       : "Create a free account to apply with your profile and CV, and follow your application step by step."
                     : arabic
                       ? "قدّم عبر تطبيق TalentSouq بملفك وسيرتك الذاتية، وتابع طلبك خطوة بخطوة."
@@ -190,7 +191,7 @@ export default async function JobDetailPage({
                 href="/jobs"
                 className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-ts-md border-[1.5px] border-ts-primary bg-transparent text-ts-primary hover:bg-ts-primary-tint px-6 text-sm font-medium transition-colors"
               >
-                {arabic ? "تصفح وظائف أخرى" : "Browse more roles"}
+                {arabic ? "تصفّح وظائف أخرى" : "Browse more roles"}
               </Link>
             </div>
 
@@ -244,7 +245,7 @@ function ApplyButton({ target, locale }: { target: ApplyTarget; locale: Locale }
   }
   return (
     <Link href={href as Route} className={className}>
-      {kind === "signup" ? (arabic ? "أنشئ حساباً للتقديم" : "Sign up to apply") : arabic ? "قدّم عبر التطبيق" : "Apply in the app"}
+      {kind === "signup" ? (arabic ? "أنشئ حسابًا للتقديم" : "Sign up to apply") : arabic ? "قدّم عبر التطبيق" : "Apply in the app"}
     </Link>
   );
 }
