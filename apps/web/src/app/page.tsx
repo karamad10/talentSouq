@@ -347,6 +347,9 @@ export default async function HomePage() {
             <Link href={startHref} className={`${buttonQuiet} mt-8 w-full min-[520px]:w-auto`}>
               {copy.sections.start} <ArrowRight size={17} aria-hidden="true" className="rtl:-scale-x-100" />
             </Link>
+            <Link href="/billing" className="mt-5 block w-fit py-2 text-[15px] font-medium text-ts-primary underline">
+              {arabic ? "الباقات والأسعار" : "Packages and prices"}
+            </Link>
           </div>
         </Container>
       </section>

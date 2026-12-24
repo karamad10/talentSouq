@@ -19,6 +19,8 @@ const PUBLIC_PAGES = [
   "/delete-account",
   "/auth/login",
   "/auth/forgot-password",
+  "/billing",
+  "/billing?pay=monthly",
   "/billing/return?status=success",
   "/billing/return?status=cancel"
 ];

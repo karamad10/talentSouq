@@ -172,6 +172,7 @@ export function PublicFooter({ locale }: { locale: Locale }) {
         title: copy.footer.company,
         links: [
           { href: "/auth/login?mode=signup", label: copy.sections.start },
+          { href: "/billing", label: locale === "ar" ? "الباقات والأسعار" : "Packages and prices" },
           { href: "/auth/login", label: copy.nav.login },
         ],
       },

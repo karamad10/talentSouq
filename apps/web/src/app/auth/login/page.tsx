@@ -87,7 +87,9 @@ export default async function LoginPage({
   // Sign out ends a session). Go where the link meant to go, or home base.
   if (user && !params.error) {
     const fallback = dashboardHrefFor(user);
-    redirect((params.next && webWorkspaceOpen() ? safeRelativePath(params.next, fallback) : fallback) as Route);
+    // The packages page works on the website even while the web workspace is closed.
+    const reachable = webWorkspaceOpen() || /^\/billing(\?|$)/.test(params.next ?? "");
+    redirect((params.next && reachable ? safeRelativePath(params.next, fallback) : fallback) as Route);
   }
 
   const copy = COPY[locale];

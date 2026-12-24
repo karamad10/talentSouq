@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { PublicHeader } from "@/components/public-header";
 import { Container, PublicFooter } from "@/components/public/public-shell";
@@ -76,7 +77,12 @@ export default async function BillingReturnPage({
               {arabic ? "افتح التطبيق" : "Open the app"}
             </a>
 
-            <p className="m-0 mt-6 text-sm text-ts-muted">
+            <p className="m-0 mt-6 text-sm">
+              <Link href="/billing" className="font-semibold text-ts-primary underline">
+                {arabic ? "عرض باقتك على الموقع" : "See your plan on the website"}
+              </Link>
+            </p>
+            <p className="m-0 mt-3 text-sm text-ts-muted">
               {arabic ? "على الكمبيوتر؟ افتح تطبيق TalentSouq على هاتفك — " : "On a computer? Just open TalentSouq on your phone — "}
               <a href={APP_STORE_URL} className="font-semibold text-ts-primary underline">iPhone</a>
               {" · "}
