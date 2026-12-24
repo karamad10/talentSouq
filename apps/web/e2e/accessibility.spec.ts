@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
  * of each workspace.
  */
 const PAGES = [
-  "/", "/jobs", "/companies", "/download", "/support", "/privacy", "/terms", "/delete-account",
+  "/", "/jobs", "/companies", "/billing", "/download", "/support", "/privacy", "/terms", "/delete-account",
   "/auth/login", "/auth/forgot-password", "/seeker", "/employer"
 ];
 const WIDTHS = [320, 390, 768, 1024, 1440];
