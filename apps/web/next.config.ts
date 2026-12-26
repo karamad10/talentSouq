@@ -39,6 +39,11 @@ const nextConfig: NextConfig = {
         ]
       },
       {
+        // Self-hosted fonts (src/app/fonts.css): each file name carries its hash.
+        source: "/fonts/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }]
+      },
+      {
         source: "/.well-known/apple-app-site-association",
         headers: [{ key: "Content-Type", value: "application/json" }]
       }
