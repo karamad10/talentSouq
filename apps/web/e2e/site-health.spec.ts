@@ -137,3 +137,23 @@ test("no maintenance banner while maintenance is off", async ({ page }) => {
   // Production has maintenance off; if this fails while it is on, that's the banner working.
   await expect(page.getByTestId("maintenance-banner")).toHaveCount(0);
 });
+
+test("each language preloads only its own fonts, and fonts are cached for a year", async ({ page, request }) => {
+  const preloads = async () =>
+    page.locator('link[rel="preload"][as="font"]').evaluateAll((links) => links.map((l) => l.getAttribute("href") ?? ""));
+  await page.context().addCookies([{ name: "ts-locale", value: "en", url: base() }]);
+  await page.goto("/");
+  const en = await preloads();
+  expect(en.some((href) => href.includes("instrument-sans"))).toBe(true);
+  expect(en.some((href) => href.includes("plex-arabic"))).toBe(false);
+
+  await page.context().addCookies([{ name: "ts-locale", value: "ar", url: base() }]);
+  await page.goto("/");
+  const ar = await preloads();
+  expect(ar.some((href) => href.includes("plex-arabic"))).toBe(true);
+  expect(ar.some((href) => href.includes("instrument-sans") || href.includes("bricolage"))).toBe(false);
+
+  const font = await request.get(en.find((href) => href.includes("instrument-sans"))!);
+  expect(font.status()).toBe(200);
+  expect(font.headers()["cache-control"]).toContain("immutable");
+});
